@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phạm Hoàng Anh | AI Engineer</title>
+<meta name="theme-color" content="#f7f6ef">
 <meta name="description" content="Portfolio of Phạm Hoàng Anh, AI engineer working on AI agents, computer vision and document AI. Hanoi, Vietnam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f1eb);--mute:light-dark(#4b5058,#9db3a7);--mist:light-dark(#eafaf2,#0c2118);--line:light-dark(#e2e5e8,#1c3529);--green:#00a862;--red:#d62839;--gold:#f4b400;--card:light-dark(#fff,#07130d)}
+:root{color-scheme:light;--bg:#f7f6ef;--white:#fffef9;--ink:#202621;--mute:#505c51;--mist:#ecf2e0;--line:#d6d9cb;--green:#234233;--deep:#192c24;--lime:#d6f57e;--red:#d62839;--gold:#f4b400;--card:#fffef9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0}
 h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #66812c;outline-offset:3px}
 .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 ul{margin:0;padding-left:1.1em}li{margin:4px 0}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
-#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--green),var(--red));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--green),var(--lime));transform-origin:0 50%;transform:scaleX(0);z-index:60}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50}
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.top.sc{border-color:var(--line)}
@@ -34,8 +35,15 @@ nav .links a{text-decoration:none;color:var(--mute);padding:10px 0;position:rela
 nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--green);transform:scaleX(0);transition:transform .25s}
 nav .links a:hover,nav .links a.on{color:var(--ink)}
 nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
-#snowbtn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-#snowbtn:hover{border-color:var(--ink)}
+#snowbtn,.pill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#snowbtn:hover,.pill:hover{border-color:var(--green)}
+.tools{display:flex;gap:8px;align-items:center}
+nav .links{margin-left:auto}
+@media(max-width:600px){nav .tools{order:2}nav .links{order:3;margin-left:0}nav .me{font-size:16px}}
+#langbtn{padding:3px;gap:2px}
+#langbtn span{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mute);transition:background .2s,color .2s}
+#langbtn span.on{background:var(--deep);color:var(--lime)}
+#cvbtn{background:var(--lime);border-color:#c4e470;color:var(--deep);font-weight:600}
 @media(max-width:600px){nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}nav .links>*{flex:none}nav{padding-block:10px 0}}
 .tree{width:18px;height:20px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -43,53 +51,54 @@ nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
 .hello{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--mist);margin-bottom:18px}
 .hello i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
 .role{font-size:clamp(19px,2vw,23px);margin:16px 0 20px}
-.role span{color:var(--green);border-right:2px solid var(--green);padding-right:3px;animation:caret 1s steps(1) infinite}
+.role #type{color:var(--green);border-right:2px solid var(--green);padding-right:3px;animation:caret 1s steps(1) infinite}
 .lead{color:var(--mute);max-width:34em;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border:1px solid var(--ink);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
-.btn.ghost{background:transparent;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;background:var(--lime);color:var(--deep);text-decoration:none;font:inherit;font-weight:600;border:1px solid #c4e470;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(25,44,36,.45)}
+.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--green)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:28px;color:var(--mute);font-size:15px}
 .facts b{color:var(--ink);font-weight:500}
-.panel{position:relative;background:var(--green);border-radius:14px;padding:clamp(28px,3.4vw,40px) clamp(18px,3vw,32px) clamp(18px,3vw,28px);margin:0;transition:transform .2s ease-out;transform-style:preserve-3d}
+.panel{position:relative;background:radial-gradient(circle at 90% 0%,#365846,transparent 59%),var(--deep);border-radius:28px;padding:clamp(28px,3.4vw,40px) clamp(18px,3vw,32px) clamp(18px,3vw,28px);margin:0;transition:transform .2s ease-out;transform-style:preserve-3d}
 .lights{position:absolute;top:-6px;left:14px;right:14px;height:26px;display:flex;justify-content:space-between;pointer-events:none}
-.lights::before{content:"";position:absolute;left:-6px;right:-6px;top:0;height:16px;border-bottom:2px solid #0b0b10;border-radius:0 0 50% 50%}
+.lights::before{content:"";position:absolute;left:-6px;right:-6px;top:0;height:16px;border-bottom:2px solid #9bb29f;border-radius:0 0 50% 50%}
 .lights i{position:relative;top:12px;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink 1.4s infinite;animation-delay:var(--d)}
 .flow{display:grid}
-.node{background:var(--card);color:var(--ink);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45;position:relative}
+.node{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;position:relative}
 .node b{display:block;font-weight:600;font-size:15px}
-.node.dark{background:#0b0b10;color:#fff}
-.node.dark span{color:#b9c2cc}
+.node.dark{background:#243d31;color:#f5f8ec;border:1px solid #628472}
+.node.dark span{color:#d3e2d5}
 .node span{color:var(--mute)}
-.pipe{width:2px;height:22px;background:#0b0b10;margin-left:26px;position:relative;overflow:visible}
-.pipe::after{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:drop 1.6s linear infinite;animation-delay:var(--d,0s)}
+.pipe{width:2px;height:22px;background:#9bb29f;margin-left:26px;position:relative;overflow:visible}
+.pipe::after{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:drop 1.6s linear infinite;animation-delay:var(--d,0s)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.node.hitl{outline:2px solid #0b0b10;outline-offset:-2px}
-.node.hitl::after{content:"Waiting for approval";position:absolute;right:8px;top:-10px;font-size:11px;background:var(--red);color:#fff;padding:1px 7px;border-radius:999px;animation:blink 2s infinite}
+.node.hitl{outline:2px solid var(--lime);outline-offset:-2px}
+.node.hitl::after{content:attr(data-badge);position:absolute;right:10px;top:-10px;font-size:11px;font-weight:600;background:var(--lime);color:var(--deep);padding:1px 7px;border-radius:999px;animation:blink 2s infinite}
 .cat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:8px}
-.cat i{aspect-ratio:1;background:#1f8f5c;border-radius:2px;animation:scan 2.4s infinite;animation-delay:calc(var(--n)*.12s)}
-.cap{color:#04331f;font-size:13px;margin:14px 0 0}
+.cat i{aspect-ratio:1;background:#365846;border-radius:4px;animation:scan 2.4s infinite;animation-delay:calc(var(--n)*.12s)}
+.cap{color:#e4eddb;font-size:13px;margin:16px 0 0}
 @keyframes blink{50%{opacity:.35}}
 @keyframes caret{50%{border-color:transparent}}
 @keyframes drop{from{top:-4px;opacity:0}20%{opacity:1}80%{opacity:1}to{top:18px;opacity:0}}
-@keyframes scan{0%,70%,100%{background:#1f8f5c}10%{background:#7dffc0}}
+@keyframes scan{0%,70%,100%{background:#365846}10%{background:#d6f57e}}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.split{grid-template-columns:minmax(0,1fr)}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
-.stats div{background:var(--bg);padding:22px clamp(12px,2vw,24px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.stats div{background:var(--white);padding:22px clamp(12px,2vw,24px)}
 .stats b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(32px,4vw,46px);font-weight:700;color:var(--green);line-height:1}
 .stats span{color:var(--mute);font-size:14px}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(24px,5vw,64px);padding:clamp(20px,3vw,36px);border-radius:14px;margin-bottom:22px;background:var(--mist);transition:transform .3s,box-shadow .3s;align-items:start}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(24px,5vw,64px);padding:clamp(22px,3vw,38px);border-radius:28px;margin-bottom:22px;background:var(--mist);transition:transform .3s,box-shadow .3s;align-items:start}
 .proj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,80,40,.45)}
 .proj h3{font-size:clamp(22px,2.4vw,28px)}
 .when{color:var(--mute);font-size:14px;margin:8px 0 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tags span{font-size:13px;padding:3px 9px;border-radius:4px;background:var(--bg)}
+.tags span{font-size:13px;padding:3px 11px;border-radius:999px;background:var(--white);color:var(--green)}
 .sum{font-size:17px;margin:0 0 12px}
 .proj ul{color:var(--mute)}
-.flag{display:inline-block;font-size:13px;font-weight:500;color:#fff;background:var(--red);border-radius:4px;padding:2px 8px;margin-bottom:10px}
-.viz{background:#0b0b10;border-radius:10px;overflow:hidden;aspect-ratio:16/10}
+.flag{display:inline-block;font-size:13px;font-weight:600;color:var(--deep);background:var(--lime);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.viz{background:var(--deep);border-radius:20px;overflow:hidden;aspect-ratio:16/10}
 .viz svg{display:block;width:100%;height:100%}
 .viz text{font:12px Inter,system-ui,sans-serif;fill:#e6f1eb}
 .vcap{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -104,6 +113,7 @@ nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
 @keyframes move{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes grow{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
 @media(max-width:780px){.proj{grid-template-columns:minmax(0,1fr)}}
+#experience,#about,#contact{margin-inline:clamp(8px,2vw,24px);border-radius:clamp(24px,3vw,40px)}
 #experience{background:var(--mist)}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,64px);position:relative}
 .job h3{font-size:clamp(22px,2.4vw,28px)}
@@ -112,16 +122,16 @@ nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
 .job li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
 @media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
 .me-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
-.me-grid section{background:var(--mist);border-radius:12px;padding:22px;transition:transform .3s}
+.me-grid section{background:var(--mist);border-radius:24px;padding:24px;transition:transform .3s}
 .me-grid section:hover{transform:translateY(-4px)}
 .me-grid h3{font-size:20px;margin-bottom:10px}
 .me-grid p{margin:0 0 8px;color:var(--mute)}
 .me-grid ul{color:var(--mute)}
-.me-grid .fun{background:var(--green);color:#04331f}
-.me-grid .fun p{color:#04331f}
+.me-grid .fun{background:var(--lime);color:var(--deep)}
+.me-grid .fun p{color:#2c3a22}
 .path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
-.path::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:linear-gradient(90deg,var(--green),var(--red))}
-.path div{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:44px 16px 16px;font-size:15px}
+.path::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:linear-gradient(90deg,var(--green),var(--lime))}
+.path div{position:relative;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:46px 18px 18px;font-size:15px}
 .path div::before{content:attr(data-y);position:absolute;top:6px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;display:grid;place-items:center;font-size:13px}
 .path b{display:block;font-weight:600;margin-bottom:4px}
 @media(max-width:640px){.path{grid-template-columns:minmax(0,1fr)}.path::before{display:none}}
@@ -131,21 +141,50 @@ nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
 .edu p{margin:0 0 6px}
 .edu .when{margin:0 0 16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
-.chips span{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:14px;transition:background .2s,color .2s,border-color .2s}
 .chips span:hover{background:var(--green);color:#fff;border-color:var(--green)}
 .skl{font-weight:600;font-size:15px}
 @media(max-width:720px){.about{grid-template-columns:minmax(0,1fr)}}
-#contact{background:#0b0b10;color:#fff;position:relative;overflow:hidden}
+#contact{background:radial-gradient(circle at 85% 0%,#365846,transparent 55%),var(--deep);color:#f5f8ec;position:relative;overflow:hidden}
 #contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;position:relative}
-#contact p{color:#b9c2cc;margin:0;max-width:32em}
+#contact p{color:#d4dfd5;margin:0;max-width:32em}
 #contact h2{font-size:clamp(34px,5vw,56px);font-weight:700}
 .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mail a{font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere}
-.mail button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #3a3f47;background:transparent;color:#fff;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
-.mail button:hover{background:var(--green);border-color:var(--green)}
+.mail button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #52705f;background:transparent;color:#fff;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.mail button:hover{background:var(--lime);border-color:var(--lime);color:var(--deep)}
 .hills{position:absolute;left:0;right:0;bottom:0;height:60px;pointer-events:none}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:720px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+#cv{display:none}
+@page{size:A4;margin:12mm 14mm}
+@media print{
+  html,body{background:#fff!important}
+  body>*:not(#cv){display:none!important}
+  #cv{display:block;color:#202621;font:10pt/1.45 Inter,system-ui,"Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cv h1{font:700 24pt/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;color:#192c24;margin:0}
+  .cv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:16px 20px;border-radius:16px;background:#ecf2e0;border-left:6px solid #d6f57e}
+  .cv-role{margin:6px 0 0;color:#234233;font-weight:600}
+  .cv-contact{list-style:none;margin:0;padding:0;text-align:right;color:#505c51;font-size:9pt}
+  .cv-contact li{margin:1px 0}
+  .cv-summary{margin:12px 0 4px;color:#3a463c}
+  #cv h2{font:700 10.5pt "Space Grotesk",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#234233;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #d6d9cb}
+  #cv h4{margin:0;font-size:10.5pt;font-weight:600;color:#192c24}
+  .cv-entry{margin:0 0 7px;break-inside:avoid}
+  .cv-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .cv-date{color:#505c51;font-size:9pt;white-space:nowrap;background:#ecf2e0;border-radius:999px;padding:0 8px}
+  .cv-sub{margin:1px 0 2px;color:#505c51;font-size:9pt}
+  #cv ul{margin:2px 0 0;padding-left:1.1em}
+  #cv li{margin:1px 0}
+  .cv-cols{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+  .cv-plain{padding-left:1.1em}
+  .cv-skills{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:9.5pt}
+  .cv-skills dt{font-weight:600;color:#192c24}
+  .cv-skills dd{margin:0;color:#3a463c}
+}
 </style>
 </head>
 <body>
@@ -153,14 +192,18 @@ footer{color:var(--mute);font-size:14px}
 <canvas id="snow" aria-hidden="true"></canvas>
 <header class="top band" style="padding-block:0">
   <nav class="wrap" aria-label="Main">
-    <a class="me" href="#top"><svg class="tree" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1l4 6h-2l4 6h-3l4 5H2l4-5H3l4-6H5z" fill="#00a862"/><rect x="8" y="17" width="2" height="3" fill="#8a5a2b"/><circle cx="9" cy="1.5" r="1.5" fill="#f4b400"/></svg>Phạm Hoàng Anh</a>
+    <a class="me" href="#top"><svg class="tree" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1l4 6h-2l4 6h-3l4 5H2l4-5H3l4-6H5z" fill="#234233"/><rect x="8" y="17" width="2" height="3" fill="#8a5a2b"/><circle cx="9" cy="1.5" r="1.5" fill="#f4b400"/></svg>Phạm Hoàng Anh</a>
     <div class="links">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#me">Beyond the CV</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#work" data-vi="Dự án">Work</a>
+      <a href="#experience" data-vi="Kinh nghiệm">Experience</a>
+      <a href="#me" data-vi="Ngoài CV">Beyond the CV</a>
+      <a href="#about" data-vi="Giới thiệu">About</a>
+      <a href="#contact" data-vi="Liên hệ">Contact</a>
       <button type="button" id="snowbtn" aria-pressed="true">Snow: on</button>
+    </div>
+    <div class="tools">
+      <button type="button" id="langbtn" class="pill" aria-label="Language / Ngôn ngữ"><span data-l="en">EN</span><span data-l="vi">VI</span></button>
+      <button type="button" id="cvbtn" class="pill cvdl" data-vi="Tải CV PDF">CV PDF</button>
     </div>
   </nav>
 </header>
@@ -168,18 +211,19 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" id="top">
   <div class="wrap hero">
     <div class="rv">
-      <span class="hello"><i></i>Merry Christmas from Hanoi</span>
+      <span class="hello" data-vi="&lt;i&gt;&lt;/i&gt;Giáng sinh an lành từ Hà Nội"><i></i>Merry Christmas from Hanoi</span>
       <h1>Phạm Hoàng Anh</h1>
-      <p class="role">AI engineer building <span id="type">AI agents</span></p>
-      <p class="lead">I build AI agents that call real backend services safely, and vision models that can show why they made a decision. Most recently an AI intern at Vin Smart Future. Computer and Information Science at VNU University of Science, Hanoi.</p>
+      <p class="role"><span data-vi="Kỹ sư AI xây dựng">AI engineer building</span> <span id="type">AI agents</span></p>
+      <p class="lead" data-vi="Mình xây dựng AI agent gọi các dịch vụ backend thật một cách an toàn, và mô hình thị giác máy tính có thể chỉ ra vì sao chúng đưa ra quyết định. Gần nhất mình là thực tập sinh AI tại Vin Smart Future. Sinh viên ngành Khoa học máy tính và thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQGHN.">I build AI agents that call real backend services safely, and vision models that can show why they made a decision. Most recently an AI intern at Vin Smart Future. Computer and Information Science at VNU University of Science, Hanoi.</p>
       <div class="cta">
-        <a class="btn" href="#work">See selected work</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn" href="#work" data-vi="Xem dự án tiêu biểu">See selected work</a>
+        <a class="btn ghost" href="#contact" data-vi="Liên hệ với mình">Get in touch</a>
+        <button type="button" class="btn ghost cvdl" data-vi="Tải CV (PDF) ↓">Download CV (PDF) ↓</button>
       </div>
       <div class="facts">
-        <span><b>Based in</b> Hanoi, Vietnam</span>
-        <span><b>Focus</b> LangGraph agents · CV · OCR</span>
-        <span><b>Open to</b> AI engineering roles</span>
+        <span data-vi="&lt;b&gt;Sống tại&lt;/b&gt; Hà Nội, Việt Nam"><b>Based in</b> Hanoi, Vietnam</span>
+        <span data-vi="&lt;b&gt;Tập trung&lt;/b&gt; Agent LangGraph · Thị giác máy tính · OCR"><b>Focus</b> LangGraph agents · CV · OCR</span>
+        <span data-vi="&lt;b&gt;Tìm kiếm&lt;/b&gt; vị trí kỹ sư AI"><b>Open to</b> AI engineering roles</span>
       </div>
     </div>
 
@@ -188,44 +232,44 @@ footer{color:var(--mute);font-size:14px}
         <i style="--c:#d62839;--d:0s"></i><i style="--c:#f4b400;--d:.3s"></i><i style="--c:#fff;--d:.6s"></i><i style="--c:#d62839;--d:.9s"></i><i style="--c:#f4b400;--d:.2s"></i><i style="--c:#fff;--d:.5s"></i><i style="--c:#d62839;--d:.8s"></i><i style="--c:#f4b400;--d:.1s"></i><i style="--c:#fff;--d:.4s"></i><i style="--c:#d62839;--d:.7s"></i>
       </div>
       <div class="flow">
-        <div class="node"><b>User request</b><span>“Book a table for four tonight and pay from my wallet.”</span></div>
+        <div class="node" data-vi="&lt;b&gt;Yêu cầu người dùng&lt;/b&gt;&lt;span&gt;“Đặt bàn cho bốn người tối nay và thanh toán bằng ví của tôi.”&lt;/span&gt;"><b>User request</b><span>“Book a table for four tonight and pay from my wallet.”</span></div>
         <div class="pipe"></div>
-        <div class="node dark"><b>Agent graph · LangGraph</b><span>Understands the intent, plans the steps, keeps state between turns</span>
+        <div class="node dark"><b data-vi="Đồ thị agent · LangGraph">Agent graph · LangGraph</b><span data-vi="Hiểu ý định, lập kế hoạch các bước, giữ trạng thái giữa các lượt">Understands the intent, plans the steps, keeps state between turns</span>
           <div class="cat" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
-          <span style="font-size:13px">Routes against one OpenAPI catalog covering 12 mini-apps</span>
+          <span style="font-size:13px" data-vi="Định tuyến theo một catalog OpenAPI chung cho 12 mini-app">Routes against one OpenAPI catalog covering 12 mini-apps</span>
         </div>
         <div class="pipe" style="--d:.5s"></div>
         <div class="split">
-          <div class="node"><b>Booking</b><span>Safe call, runs directly</span></div>
-          <div class="node hitl"><b>Payment</b><span>Paused until the user approves</span></div>
+          <div class="node" data-vi="&lt;b&gt;Đặt chỗ&lt;/b&gt;&lt;span&gt;Lệnh an toàn, chạy ngay&lt;/span&gt;"><b>Booking</b><span>Safe call, runs directly</span></div>
+          <div class="node hitl" data-badge="Waiting for approval" data-vi-badge="Đang chờ duyệt" data-vi="&lt;b&gt;Thanh toán&lt;/b&gt;&lt;span&gt;Tạm dừng đến khi người dùng duyệt&lt;/span&gt;"><b>Payment</b><span>Paused until the user approves</span></div>
         </div>
         <div class="pipe" style="--d:1s"></div>
-        <div class="node"><b>FastAPI services</b><span>Async endpoints; checkpoints and chat history in SQLAlchemy</span></div>
+        <div class="node" data-vi="&lt;b&gt;Dịch vụ FastAPI&lt;/b&gt;&lt;span&gt;Endpoint bất đồng bộ; checkpoint và lịch sử chat lưu bằng SQLAlchemy&lt;/span&gt;"><b>FastAPI services</b><span>Async endpoints; checkpoints and chat history in SQLAlchemy</span></div>
       </div>
-      <figcaption class="cap">Flagship project: AI Agent Concierge. The request shown is an illustrative example.</figcaption>
+      <figcaption class="cap" data-vi="Dự án tiêu biểu: AI Agent Concierge. Yêu cầu ở trên chỉ là ví dụ minh họa.">Flagship project: AI Agent Concierge. The request shown is an illustrative example.</figcaption>
     </figure>
   </div>
 </section>
 
 <div class="band" style="padding-block:0"><div class="stats wrap rv">
-  <div><b data-to="4">4</b><span>AI projects shipped or in progress</span></div>
-  <div><b data-to="12">12</b><span>mini-apps behind one agent</span></div>
-  <div><b data-to="3">3</b><span>months as an AI intern</span></div>
-  <div><b data-to="2025">2025</b><span>Third Prize, university research</span></div>
+  <div><b data-to="4">4</b><span data-vi="dự án AI đã hoàn thành hoặc đang làm">AI projects shipped or in progress</span></div>
+  <div><b data-to="12">12</b><span data-vi="mini-app phía sau một agent">mini-apps behind one agent</span></div>
+  <div><b data-to="3">3</b><span data-vi="tháng thực tập AI">months as an AI intern</span></div>
+  <div><b data-to="2025">2025</b><span data-vi="Giải Ba NCKH cấp trường">Third Prize, university research</span></div>
 </div></div>
 
 <section class="band" id="work">
   <div class="wrap">
-    <h2 class="rv">Selected work</h2>
+    <h2 class="rv" data-vi="Dự án tiêu biểu">Selected work</h2>
 
     <article class="proj rv">
       <div>
-        <span class="flag">Flagship</span>
-        <h3>AI Agent Concierge for a super app</h3>
-        <p class="when">06/2026 – present</p>
+        <span class="flag" data-vi="Nổi bật">Flagship</span>
+        <h3 data-vi="AI Agent Concierge cho siêu ứng dụng">AI Agent Concierge for a super app</h3>
+        <p class="when" data-vi="06/2026 – nay">06/2026 – present</p>
         <div class="tags"><span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>SQLAlchemy</span><span>OpenAPI</span></div>
-        <p class="sum">One conversational agent in front of 12 mini-apps. It reads a central OpenAPI catalog to decide which endpoint should handle a request, and stops for the user’s approval before anything sensitive runs.</p>
-        <ul>
+        <p class="sum" data-vi="Một agent hội thoại đứng trước 12 mini-app. Agent đọc catalog OpenAPI trung tâm để chọn endpoint xử lý yêu cầu, và dừng lại chờ người dùng phê duyệt trước khi chạy bất kỳ tác vụ nhạy cảm nào.">One conversational agent in front of 12 mini-apps. It reads a central OpenAPI catalog to decide which endpoint should handle a request, and stops for the user’s approval before anything sensitive runs.</p>
+        <ul data-vi="&lt;li&gt;Định tuyến động, ánh xạ yêu cầu bằng ngôn ngữ tự nhiên tới đúng API endpoint dựa trên đặc tả OpenAPI tập trung.&lt;/li&gt;&lt;li&gt;Workflow LangGraph có trạng thái, với bước phê duyệt human-in-the-loop cho các giao dịch nhạy cảm.&lt;/li&gt;&lt;li&gt;REST API bất đồng bộ bằng FastAPI và SQLAlchemy cho checkpoint của agent, lịch sử chat và điều phối.&lt;/li&gt;&lt;li&gt;Tách logic agent khỏi mã dịch vụ, để cắm thêm mini-app mà không phải sửa lại agent.&lt;/li&gt;">
           <li>Dynamic routing that maps natural-language requests to the right API endpoint using centralized OpenAPI specifications.</li>
           <li>Stateful LangGraph workflows with human-in-the-loop authorization for sensitive transactions.</li>
           <li>Asynchronous REST APIs in FastAPI and SQLAlchemy for agent checkpoints, chat history and orchestration.</li>
@@ -235,25 +279,25 @@ footer{color:var(--mute);font-size:14px}
       <div>
         <div class="viz">
           <svg viewBox="0 0 320 200" role="img" aria-label="Agent routing a request to one of twelve mini-apps">
-            <circle cx="60" cy="100" r="30" fill="#00a862"/><text x="60" y="97" text-anchor="middle" style="font-weight:600;fill:#04331f">Agent</text><text x="60" y="112" text-anchor="middle" style="fill:#04331f;font-size:10px">LangGraph</text>
+            <circle cx="60" cy="100" r="30" fill="#d6f57e"/><text x="60" y="97" text-anchor="middle" style="font-weight:600;fill:#192c24">Agent</text><text x="60" y="112" text-anchor="middle" style="fill:#192c24;font-size:10px">LangGraph</text>
             <g id="apps"></g>
-            <rect x="110" y="168" width="100" height="22" rx="11" fill="#d62839"/><text x="160" y="183" text-anchor="middle" style="font-size:11px">HITL approval</text>
-            <path d="M90 100 C150 100 180 40 236 40" fill="none" stroke="#00a862" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect x="110" y="168" width="100" height="22" rx="11" fill="#d6f57e"/><text x="160" y="183" text-anchor="middle" style="font-size:11px;fill:#192c24;font-weight:600" data-vi="Người dùng duyệt">HITL approval</text>
+            <path d="M90 100 C150 100 180 40 236 40" fill="none" stroke="#d6f57e" stroke-width="2" stroke-dasharray="4 4"/>
             <circle r="5" fill="#fff" class="dot" style="offset-path:path('M90 100 C150 100 180 40 236 40')"/>
-            <text x="20" y="22">Request</text><path d="M30 30 L45 72" stroke="#9db3a7" stroke-width="1.5"/>
+            <text x="20" y="22" data-vi="Yêu cầu">Request</text><path d="M30 30 L45 72" stroke="#9db3a7" stroke-width="1.5"/>
           </svg>
         </div>
-        <p class="vcap">The agent picks one endpoint from the shared catalog; payments pass a human approval step first.</p>
+        <p class="vcap" data-vi="Agent chọn một endpoint từ catalog chung; thanh toán phải qua bước người dùng duyệt trước.">The agent picks one endpoint from the shared catalog; payments pass a human approval step first.</p>
       </div>
     </article>
 
     <article class="proj rv">
       <div>
-        <h3>Intelligent document digitization</h3>
-        <p class="when">04/2026 – present</p>
+        <h3 data-vi="Số hóa tài liệu thông minh">Intelligent document digitization</h3>
+        <p class="when" data-vi="04/2026 – nay">04/2026 – present</p>
         <div class="tags"><span>YOLO</span><span>PaddleOCR</span><span>PicoDet</span><span>PaddlePaddle</span></div>
-        <p class="sum">Turns photographed or scanned documents back into structured text while keeping the original layout.</p>
-        <ul>
+        <p class="sum" data-vi="Chuyển tài liệu được chụp hoặc scan trở lại thành văn bản có cấu trúc, giữ nguyên bố cục gốc.">Turns photographed or scanned documents back into structured text while keeping the original layout.</p>
+        <ul data-vi="&lt;li&gt;Nghiên cứu phân tích bố cục tài liệu để trích xuất văn bản và thông tin cấu trúc.&lt;/li&gt;&lt;li&gt;Tích hợp mô hình dựa trên YOLO để phát hiện các thành phần cấu trúc trong ảnh tài liệu.&lt;/li&gt;&lt;li&gt;Dùng PaddleOCR để nhận dạng chữ và PicoDet để phát hiện thành phần tài liệu.&lt;/li&gt;&lt;li&gt;Tái dựng bố cục trang từ ảnh để giữ được định dạng phức tạp.&lt;/li&gt;">
           <li>Researched document layout analysis for extracting text and structural information.</li>
           <li>Integrated YOLO-based models to detect structural objects in document images.</li>
           <li>Used PaddleOCR for text recognition and PicoDet for document element detection.</li>
@@ -270,30 +314,30 @@ footer{color:var(--mute);font-size:14px}
             <rect x="36" y="140" width="56" height="40" fill="#c9d0cd"/><path d="M40 176l14-18 10 10 10-14 14 22z" fill="#9aa3a0"/>
             <g fill="none" stroke-width="2">
               <rect class="box" x="32" y="20" width="98" height="18" stroke="#f4b400"/>
-              <rect class="box" x="32" y="40" width="124" height="44" stroke="#00a862" style="animation-delay:.2s"/>
+              <rect class="box" x="32" y="40" width="124" height="44" stroke="#d6f57e" style="animation-delay:.2s"/>
               <rect class="box" x="32" y="86" width="124" height="48" stroke="#4da3ff" style="animation-delay:.4s"/>
               <rect class="box" x="32" y="136" width="64" height="48" stroke="#d62839" style="animation-delay:.6s"/>
             </g>
-            <rect class="scanl" x="24" y="12" width="140" height="3" fill="#00a862" opacity=".8"/>
+            <rect class="scanl" x="24" y="12" width="140" height="3" fill="#d6f57e" opacity=".8"/>
             <path d="M174 100h20" stroke="#9db3a7" stroke-width="2"/><path d="M190 95l6 5-6 5" fill="none" stroke="#9db3a7" stroke-width="2"/>
-            <text x="206" y="38" style="fill:#f4b400">Title</text>
-            <text x="206" y="74" style="fill:#00a862">Text block</text>
-            <text x="206" y="112" style="fill:#4da3ff">Table</text>
-            <text x="206" y="160" style="fill:#d62839">Figure</text>
-            <text x="206" y="186" style="fill:#9db3a7;font-size:10px">→ layout rebuilt</text>
+            <text x="206" y="38" style="fill:#f4b400" data-vi="Tiêu đề">Title</text>
+            <text x="206" y="74" style="fill:#d6f57e" data-vi="Khối văn bản">Text block</text>
+            <text x="206" y="112" style="fill:#4da3ff" data-vi="Bảng">Table</text>
+            <text x="206" y="160" style="fill:#d62839" data-vi="Hình">Figure</text>
+            <text x="206" y="186" style="fill:#9db3a7;font-size:10px" data-vi="→ dựng lại bố cục">→ layout rebuilt</text>
           </svg>
         </div>
-        <p class="vcap">Detectors find layout regions, OCR reads the text, then the page is rebuilt with its structure intact.</p>
+        <p class="vcap" data-vi="Bộ phát hiện tìm các vùng bố cục, OCR đọc chữ, rồi trang được dựng lại với cấu trúc nguyên vẹn.">Detectors find layout regions, OCR reads the text, then the page is rebuilt with its structure intact.</p>
       </div>
     </article>
 
     <article class="proj rv">
       <div>
-        <h3>Image classification focal region locator</h3>
+        <h3 data-vi="Định vị vùng trọng tâm trong phân loại ảnh">Image classification focal region locator</h3>
         <p class="when">12/2025 – 03/2026</p>
         <div class="tags"><span>Explainable AI</span><span>Deep learning</span><span>Python</span></div>
-        <p class="sum">An explainable-AI pipeline that shows which regions of an image drove a classifier’s decision.</p>
-        <ul>
+        <p class="sum" data-vi="Pipeline AI giải thích được, chỉ ra những vùng ảnh đã quyết định kết quả của bộ phân loại.">An explainable-AI pipeline that shows which regions of an image drove a classifier’s decision.</p>
+        <ul data-vi="&lt;li&gt;Trích xuất đặc trưng cấu trúc của ảnh và đánh dấu những vùng quan trọng nhất.&lt;/li&gt;&lt;li&gt;Đánh giá kết quả bằng cách đối chiếu tầm quan trọng của đặc trưng cấu trúc với vùng chú ý của mô hình.&lt;/li&gt;&lt;li&gt;Tạo giải thích trực quan, dễ hiểu về cách mô hình hoạt động.&lt;/li&gt;">
           <li>Extracted structural image features and annotated the regions that matter most.</li>
           <li>Evaluated results by analysing structural feature importance against model attention.</li>
           <li>Produced human-readable visual explanations of how the model behaves.</li>
@@ -304,22 +348,22 @@ footer{color:var(--mute);font-size:14px}
           <svg viewBox="0 0 320 200" role="img" aria-label="Image grid with a highlighted focal region">
             <g id="grid"></g>
             <rect x="148" y="52" width="88" height="76" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
-            <text x="150" y="44">Focal region</text>
-            <text x="24" y="190" style="fill:#9db3a7;font-size:10px">Low attention</text>
-            <text x="296" y="190" text-anchor="end" style="fill:#f4b400;font-size:10px">High attention</text>
+            <text x="150" y="44" data-vi="Vùng trọng tâm">Focal region</text>
+            <text x="24" y="190" style="fill:#9db3a7;font-size:10px" data-vi="Chú ý thấp">Low attention</text>
+            <text x="296" y="190" text-anchor="end" style="fill:#f4b400;font-size:10px" data-vi="Chú ý cao">High attention</text>
           </svg>
         </div>
-        <p class="vcap">Each cell shows how much it influenced the prediction; the brightest area is marked as the focal region.</p>
+        <p class="vcap" data-vi="Mỗi ô cho thấy mức ảnh hưởng của nó tới dự đoán; vùng sáng nhất được đánh dấu là vùng trọng tâm.">Each cell shows how much it influenced the prediction; the brightest area is marked as the focal region.</p>
       </div>
     </article>
 
     <article class="proj rv">
       <div>
-        <h3>Pneumonia detection from chest X-rays</h3>
+        <h3 data-vi="Phát hiện viêm phổi từ ảnh X-quang ngực">Pneumonia detection from chest X-rays</h3>
         <p class="when">03/2024 – 05/2025</p>
         <div class="tags"><span>CNN</span><span>ResNet</span><span>Python</span><span>Jupyter</span></div>
-        <p class="sum">A ResNet-based CNN that classifies chest X-rays for pneumonia, with focal-region maps showing what the model looked at.</p>
-        <ul>
+        <p class="sum" data-vi="Mạng CNN dựa trên ResNet phân loại ảnh X-quang ngực để phát hiện viêm phổi, kèm bản đồ vùng trọng tâm cho thấy mô hình đã nhìn vào đâu.">A ResNet-based CNN that classifies chest X-rays for pneumonia, with focal-region maps showing what the model looked at.</p>
+        <ul data-vi="&lt;li&gt;Tiền xử lý ảnh và tăng cường dữ liệu để mô hình tổng quát hóa tốt hơn.&lt;/li&gt;&lt;li&gt;Trực quan hóa vùng trọng tâm để giải thích vùng ảnh nào ảnh hưởng tới từng dự đoán.&lt;/li&gt;&lt;li&gt;Tinh chỉnh siêu tham số và đánh giá bằng accuracy, recall cùng các chỉ số phân loại khác.&lt;/li&gt;">
           <li>Image preprocessing and data augmentation to help the model generalize.</li>
           <li>Focal-region visualizations to interpret which image areas influenced each prediction.</li>
           <li>Tuned hyperparameters and evaluated with accuracy, recall and other classification metrics.</li>
@@ -336,14 +380,14 @@ footer{color:var(--mute);font-size:14px}
             <g stroke="#3b4642" stroke-width="2" fill="none"><path d="M50 70q40 -14 80 0"/><path d="M48 92q42 -14 84 0"/><path d="M48 114q42 -14 84 0"/></g>
             <ellipse class="heat" cx="114" cy="128" rx="26" ry="22" fill="url(#hg)"/>
             <path d="M168 100h18" stroke="#9db3a7" stroke-width="2"/><path d="M182 95l6 5-6 5" fill="none" stroke="#9db3a7" stroke-width="2"/>
-            <g fill="#00a862"><rect x="196" y="60" width="10" height="80" rx="2"/><rect x="210" y="70" width="10" height="60" rx="2" opacity=".8"/><rect x="224" y="80" width="10" height="40" rx="2" opacity=".6"/><rect x="238" y="88" width="10" height="24" rx="2" opacity=".4"/></g>
+            <g fill="#d6f57e"><rect x="196" y="60" width="10" height="80" rx="2"/><rect x="210" y="70" width="10" height="60" rx="2" opacity=".8"/><rect x="224" y="80" width="10" height="40" rx="2" opacity=".6"/><rect x="238" y="88" width="10" height="24" rx="2" opacity=".4"/></g>
             <text x="196" y="52">ResNet</text>
-            <text x="258" y="84" style="font-size:11px">Pneumonia</text><rect class="bar" x="258" y="90" width="48" height="6" rx="3" fill="#d62839"/>
-            <text x="258" y="118" style="font-size:11px">Normal</text><rect class="bar" x="258" y="124" width="14" height="6" rx="3" fill="#9db3a7"/>
-            <text x="20" y="196" style="fill:#9db3a7;font-size:10px">Illustration, not a real patient image</text>
+            <text x="258" y="84" style="font-size:11px" data-vi="Viêm phổi">Pneumonia</text><rect class="bar" x="258" y="90" width="48" height="6" rx="3" fill="#d62839"/>
+            <text x="258" y="118" style="font-size:11px" data-vi="Bình thường">Normal</text><rect class="bar" x="258" y="124" width="14" height="6" rx="3" fill="#9db3a7"/>
+            <text x="20" y="196" style="fill:#9db3a7;font-size:10px" data-vi="Hình minh họa, không phải ảnh bệnh nhân thật">Illustration, not a real patient image</text>
           </svg>
         </div>
-        <p class="vcap">The heat map marks the area that pushed the model toward its prediction.</p>
+        <p class="vcap" data-vi="Bản đồ nhiệt đánh dấu vùng đã đẩy mô hình tới dự đoán của nó.">The heat map marks the area that pushed the model toward its prediction.</p>
       </div>
     </article>
   </div>
@@ -351,13 +395,13 @@ footer{color:var(--mute);font-size:14px}
 
 <section class="band" id="experience">
   <div class="wrap">
-    <h2 class="rv">Experience</h2>
+    <h2 class="rv" data-vi="Kinh nghiệm">Experience</h2>
     <div class="job rv">
       <div>
         <h3>Vin Smart Future</h3>
-        <p class="when" style="margin-bottom:0">AI Intern · Hanoi<br>07/2026 – 10/2026</p>
+        <p class="when" style="margin-bottom:0" data-vi="Thực tập sinh AI · Hà Nội&lt;br&gt;07/2026 – 10/2026">AI Intern · Hanoi<br>07/2026 – 10/2026</p>
       </div>
-      <ul>
+      <ul data-vi="&lt;li&gt;Xây dựng và đánh giá workflow AI agent, biến yêu cầu bằng ngôn ngữ tự nhiên thành tác vụ nhiều bước.&lt;/li&gt;&lt;li&gt;Kết nối mô hình AI với dịch vụ backend và workflow ứng dụng bằng Python, LangChain, LangGraph, FastAPI và REST API.&lt;/li&gt;&lt;li&gt;Kiểm thử hành vi của agent, phân tích ca lỗi và cải thiện độ ổn định, chất lượng phản hồi và khả năng thực thi tác vụ.&lt;/li&gt;&lt;li&gt;Phối hợp với nhóm để tích hợp năng lực AI vào workflow sản phẩm và đánh giá hiệu năng hệ thống.&lt;/li&gt;">
         <li>Built and evaluated AI agent workflows that turn natural-language requests into multi-step tasks.</li>
         <li>Connected AI models to backend services and application workflows with Python, LangChain, LangGraph, FastAPI and REST APIs.</li>
         <li>Tested agent behaviour, analysed failure cases, and improved reliability, response quality and task execution.</li>
@@ -369,16 +413,16 @@ footer{color:var(--mute);font-size:14px}
 
 <section class="band" id="me">
   <div class="wrap">
-    <h2 class="rv">Beyond the CV</h2>
+    <h2 class="rv" data-vi="Ngoài CV">Beyond the CV</h2>
     <div class="me-grid">
       <section class="rv">
-        <h3>Who I am</h3>
-        <p>A Computer and Information Science student in Hanoi who likes turning AI research ideas into software that other people can actually use. I care about systems that explain themselves: agents that ask before acting, and vision models that point at what they saw.</p>
-        <p>Outside of work I read, study algorithms for their own sake, and solve LeetCode problems. I like to understand why a method works before I use it, and I prefer small, careful steps over quick hacks.</p>
+        <h3 data-vi="Mình là ai">Who I am</h3>
+        <p data-vi="Mình là sinh viên Khoa học máy tính và thông tin ở Hà Nội, thích biến ý tưởng nghiên cứu AI thành phần mềm mà người khác thực sự dùng được. Mình quan tâm tới những hệ thống tự giải thích được: agent biết hỏi trước khi hành động, và mô hình thị giác chỉ ra được nó đã thấy gì.">A Computer and Information Science student in Hanoi who likes turning AI research ideas into software that other people can actually use. I care about systems that explain themselves: agents that ask before acting, and vision models that point at what they saw.</p>
+        <p data-vi="Ngoài công việc, mình đọc sách, học thuật toán vì thích, và giải LeetCode. Mình muốn hiểu vì sao một phương pháp hiệu quả trước khi dùng nó, và chuộng những bước nhỏ, cẩn thận hơn là cách làm chắp vá.">Outside of work I read, study algorithms for their own sake, and solve LeetCode problems. I like to understand why a method works before I use it, and I prefer small, careful steps over quick hacks.</p>
       </section>
       <section class="rv">
-        <h3>Strengths</h3>
-        <ul>
+        <h3 data-vi="Điểm mạnh">Strengths</h3>
+        <ul data-vi="&lt;li&gt;Thiết kế workflow agent có trạng thái, định tuyến và bước phê duyệt của con người.&lt;/li&gt;&lt;li&gt;Kết nối mô hình AI với dịch vụ backend qua FastAPI và OpenAPI.&lt;/li&gt;&lt;li&gt;Pipeline thị giác máy tính: phát hiện đối tượng, OCR và tái dựng bố cục.&lt;/li&gt;&lt;li&gt;Làm cho hành vi của mô hình dễ giải thích, và kiểm thử ca lỗi để tăng độ ổn định.&lt;/li&gt;">
           <li>Designing agent workflows with state, routing and human approval steps.</li>
           <li>Connecting AI models to backend services through FastAPI and OpenAPI.</li>
           <li>Computer vision pipelines: detection, OCR and layout reconstruction.</li>
@@ -386,8 +430,8 @@ footer{color:var(--mute);font-size:14px}
         </ul>
       </section>
       <section class="rv">
-        <h3>What I can share with the team</h3>
-        <ul>
+        <h3 data-vi="Mình có thể chia sẻ với nhóm">What I can share with the team</h3>
+        <ul data-vi="&lt;li&gt;Xây agent bằng LangGraph và LangChain, từ định tuyến ý định tới checkpoint.&lt;/li&gt;&lt;li&gt;Thiết kế human-in-the-loop cho các thao tác nhạy cảm.&lt;/li&gt;&lt;li&gt;Khởi đầu một pipeline AI tài liệu với PaddleOCR và YOLO.&lt;/li&gt;&lt;li&gt;Giải thích dự đoán của CNN bằng trực quan hóa vùng trọng tâm.&lt;/li&gt;">
           <li>Building an agent with LangGraph and LangChain, from intent routing to checkpoints.</li>
           <li>Human-in-the-loop design for sensitive actions.</li>
           <li>Starting a document-AI pipeline with PaddleOCR and YOLO.</li>
@@ -395,8 +439,8 @@ footer{color:var(--mute);font-size:14px}
         </ul>
       </section>
       <section class="rv">
-        <h3>What I want to develop</h3>
-        <ul>
+        <h3 data-vi="Mình muốn phát triển thêm">What I want to develop</h3>
+        <ul data-vi="&lt;li&gt;Đánh giá agent một cách hệ thống, với các chỉ số chất lượng đo được.&lt;/li&gt;&lt;li&gt;Triển khai và giám sát dịch vụ AI trên môi trường production.&lt;/li&gt;&lt;li&gt;Làm việc với mô hình LLM và đa phương thức ở quy mô lớn hơn.&lt;/li&gt;&lt;li&gt;Viết và trình bày công việc kỹ thuật chặt chẽ hơn.&lt;/li&gt;">
           <li>Evaluating agents systematically, with measurable quality metrics.</li>
           <li>Deploying and monitoring AI services in production.</li>
           <li>Working with LLM and multimodal models at larger scale.</li>
@@ -404,43 +448,43 @@ footer{color:var(--mute);font-size:14px}
         </ul>
       </section>
       <section class="rv fun">
-        <h3>Fun fact</h3>
-        <p>My projects trace a path from teaching models to see to teaching them to act. I started with a classifier that reads chest X-rays, moved on to showing why a model made its call, and now build agents that decide what to do and know when to stop and ask.</p>
+        <h3 data-vi="Một điều thú vị">Fun fact</h3>
+        <p data-vi="Các dự án của mình đi theo một hành trình: từ dạy mô hình biết nhìn tới dạy chúng biết hành động. Mình bắt đầu với bộ phân loại đọc ảnh X-quang ngực, chuyển sang chỉ ra vì sao mô hình đưa ra quyết định, và giờ xây agent biết tự chọn việc cần làm và biết khi nào nên dừng lại để hỏi.">My projects trace a path from teaching models to see to teaching them to act. I started with a classifier that reads chest X-rays, moved on to showing why a model made its call, and now build agents that decide what to do and know when to stop and ask.</p>
       </section>
     </div>
-    <h3 class="rv" style="margin:48px 0 10px;font-size:24px">The next three years</h3>
+    <h3 class="rv" style="margin:48px 0 10px;font-size:24px" data-vi="Ba năm tới">The next three years</h3>
     <div class="path rv">
-      <div data-y="1"><b>Year 1</b>Work as an AI engineer on a product team: ship LangGraph and FastAPI agent features to real users and learn how to measure their quality.</div>
-      <div data-y="2"><b>Year 2</b>Own an end-to-end AI service, from evaluation and deployment to monitoring, and bring document AI and vision into the same products.</div>
-      <div data-y="3"><b>Year 3</b>Lead the technical design of agent and vision systems, set reliability standards for the team, and mentor newer engineers.</div>
+      <div data-y="1" data-vi="&lt;b&gt;Năm 1&lt;/b&gt;Làm kỹ sư AI trong một đội sản phẩm: đưa tính năng agent LangGraph và FastAPI tới người dùng thật và học cách đo chất lượng của chúng."><b>Year 1</b>Work as an AI engineer on a product team: ship LangGraph and FastAPI agent features to real users and learn how to measure their quality.</div>
+      <div data-y="2" data-vi="&lt;b&gt;Năm 2&lt;/b&gt;Phụ trách trọn vẹn một dịch vụ AI, từ đánh giá, triển khai tới giám sát, và đưa AI tài liệu cùng thị giác máy tính vào chính các sản phẩm đó."><b>Year 2</b>Own an end-to-end AI service, from evaluation and deployment to monitoring, and bring document AI and vision into the same products.</div>
+      <div data-y="3" data-vi="&lt;b&gt;Năm 3&lt;/b&gt;Dẫn dắt thiết kế kỹ thuật cho hệ thống agent và thị giác máy tính, đặt chuẩn độ tin cậy cho nhóm và kèm cặp các kỹ sư mới."><b>Year 3</b>Lead the technical design of agent and vision systems, set reliability standards for the team, and mentor newer engineers.</div>
     </div>
   </div>
 </section>
 
 <section class="band" id="about">
   <div class="wrap">
-    <h2 class="rv">About</h2>
+    <h2 class="rv" data-vi="Giới thiệu">About</h2>
     <div class="about">
       <div class="edu rv">
-        <p style="font-size:17px;margin-bottom:28px">I’m most interested in AI that has to work inside real products: agents that call APIs and need guardrails, and vision systems that people can check rather than just trust.</p>
-        <h3>Education</h3>
-        <p><b style="font-weight:600">VNU University of Science</b> (Đại học Khoa học Tự nhiên)</p>
-        <p class="when">Computer and Information Science · 2022 – 2026</p>
-        <h3>Recognition</h3>
-        <ul>
+        <p style="font-size:17px;margin-bottom:28px" data-vi="Mình hứng thú nhất với AI phải chạy được bên trong sản phẩm thật: agent gọi API và cần có rào chắn an toàn, và hệ thống thị giác mà con người có thể kiểm tra thay vì chỉ biết tin.">I’m most interested in AI that has to work inside real products: agents that call APIs and need guardrails, and vision systems that people can check rather than just trust.</p>
+        <h3 data-vi="Học vấn">Education</h3>
+        <p data-vi="&lt;b style=&quot;font-weight:600&quot;&gt;Trường Đại học Khoa học Tự nhiên&lt;/b&gt; (ĐHQGHN)"><b style="font-weight:600">VNU University of Science</b> (Đại học Khoa học Tự nhiên)</p>
+        <p class="when" data-vi="Khoa học máy tính và thông tin · 2022 – 2026">Computer and Information Science · 2022 – 2026</p>
+        <h3 data-vi="Thành tích">Recognition</h3>
+        <ul data-vi="&lt;li&gt;Giải Ba Nghiên cứu khoa học cấp trường, 2025&lt;/li&gt;&lt;li&gt;Chứng chỉ tiếng Anh VNU-EPT B1&lt;/li&gt;">
           <li>Third Prize, University-Level Scientific Research, 2025</li>
           <li>VNU-EPT B1 English proficiency</li>
         </ul>
       </div>
       <div class="rv">
-        <h3>Skills</h3>
-        <div class="skl">AI agents and backend</div>
+        <h3 data-vi="Kỹ năng">Skills</h3>
+        <div class="skl" data-vi="AI agent và backend">AI agents and backend</div>
         <div class="chips"><span>LangChain</span><span>LangGraph</span><span>FastAPI</span><span>REST APIs</span><span>SQLAlchemy</span></div>
-        <div class="skl">Computer vision and deep learning</div>
+        <div class="skl" data-vi="Thị giác máy tính và deep learning">Computer vision and deep learning</div>
         <div class="chips"><span>CNN</span><span>ResNet</span><span>YOLO</span><span>PaddleOCR</span><span>PicoDet</span><span>PaddlePaddle</span></div>
-        <div class="skl">Languages</div>
+        <div class="skl" data-vi="Ngôn ngữ lập trình">Languages</div>
         <div class="chips"><span>Python</span><span>JavaScript</span><span>SQL</span><span>PHP</span><span>HTML/CSS</span></div>
-        <div class="skl">Frontend and tools</div>
+        <div class="skl" data-vi="Frontend và công cụ">Frontend and tools</div>
         <div class="chips"><span>Vue.js</span><span>Pinia</span><span>Git</span><span>Docker</span><span>Jupyter</span></div>
       </div>
     </div>
@@ -451,8 +495,8 @@ footer{color:var(--mute);font-size:14px}
   <svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q150 10 300 36 T600 30 T900 38 T1200 26 V60 H0Z" style="fill:var(--mist)"/><path d="M0 50 Q200 30 400 48 T800 44 T1200 46 V60 H0Z" style="fill:var(--bg)"/></svg>
   <div class="wrap">
     <div class="rv">
-      <h2 style="margin-bottom:14px">Let’s build something.</h2>
-      <p>Hiring for AI engineering, or want to talk about agents or document AI? Email is the best way to reach me.</p>
+      <h2 style="margin-bottom:14px" data-vi="Cùng xây dựng điều gì đó nhé.">Let’s build something.</h2>
+      <p data-vi="Bạn đang tuyển kỹ sư AI, hay muốn trao đổi về agent hoặc AI tài liệu? Email là cách nhanh nhất để liên hệ với mình.">Hiring for AI engineering, or want to talk about agents or document AI? Email is the best way to reach me.</p>
     </div>
     <div class="mail rv">
       <a href="mailto:phamhoanganh_t67@hus.edu.vn" id="addr">phamhoanganh_t67@hus.edu.vn</a>
@@ -464,9 +508,52 @@ footer{color:var(--mute);font-size:14px}
 <footer class="band" style="padding-block:24px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
     <span>© 2026 Phạm Hoàng Anh</span>
-    <span>Season’s greetings from Hanoi</span>
+    <span data-vi="Chúc mùa lễ an lành từ Hà Nội">Season’s greetings from Hanoi</span>
   </div>
 </footer>
+
+<section id="cv" aria-hidden="true">
+  <header class="cv-head">
+    <div>
+      <h1>Phạm Hoàng Anh</h1>
+      <p class="cv-role" data-vi="Kỹ sư AI · AI Agent · Thị giác máy tính · AI tài liệu">AI Engineer · AI Agents · Computer Vision · Document AI</p>
+    </div>
+    <ul class="cv-contact">
+      <li data-vi="Hà Nội, Việt Nam">Hanoi, Vietnam</li>
+      <li>phamhoanganh_t67@hus.edu.vn</li>
+      <li>hoanganh3211.github.io</li>
+    </ul>
+  </header>
+  <p class="cv-summary" data-vi="Kỹ sư AI xây dựng AI agent gọi các dịch vụ backend thật một cách an toàn, và mô hình thị giác máy tính có thể chỉ ra vì sao chúng đưa ra quyết định. Có kinh nghiệm với LangGraph, LangChain và FastAPI qua kỳ thực tập AI tại Vin Smart Future.">AI engineer who builds AI agents that call real backend services safely, and vision models that can show why they made a decision. Experienced with LangGraph, LangChain and FastAPI from an AI internship at Vin Smart Future.</p>
+
+  <h2 data-vi="Kinh nghiệm">Experience</h2>
+  <div class="cv-entry"><div class="cv-row"><h4 data-vi="Thực tập sinh AI · Vin Smart Future">AI Intern · Vin Smart Future</h4><span class="cv-date" data-vi="07/2026 – 10/2026">07/2026 – 10/2026</span></div><p class="cv-sub" data-vi="Hà Nội">Hanoi</p><ul><li data-vi="Xây dựng và đánh giá workflow AI agent, biến yêu cầu bằng ngôn ngữ tự nhiên thành tác vụ nhiều bước.">Built and evaluated AI agent workflows that turn natural-language requests into multi-step tasks.</li><li data-vi="Kết nối mô hình AI với dịch vụ backend bằng Python, LangChain, LangGraph, FastAPI và REST API.">Connected AI models to backend services with Python, LangChain, LangGraph, FastAPI and REST APIs.</li><li data-vi="Kiểm thử hành vi agent, phân tích ca lỗi, cải thiện độ ổn định, chất lượng phản hồi và khả năng thực thi tác vụ.">Tested agent behaviour, analysed failure cases, and improved reliability, response quality and task execution.</li><li data-vi="Phối hợp với nhóm tích hợp năng lực AI vào workflow sản phẩm và đánh giá hiệu năng hệ thống.">Worked with the team to integrate AI capabilities into product workflows and evaluate system performance.</li></ul></div>
+
+  <h2 data-vi="Dự án">Projects</h2>
+  <div class="cv-entry"><div class="cv-row"><h4 data-vi="AI Agent Concierge cho siêu ứng dụng">AI Agent Concierge for a super app</h4><span class="cv-date" data-vi="06/2026 – nay">06/2026 – present</span></div><p class="cv-sub" data-vi="LangGraph · LangChain · FastAPI · SQLAlchemy · OpenAPI">LangGraph · LangChain · FastAPI · SQLAlchemy · OpenAPI</p><ul><li data-vi="Một agent hội thoại định tuyến yêu cầu tới 12 mini-app qua catalog OpenAPI trung tâm.">One conversational agent routing requests to 12 mini-apps through a central OpenAPI catalog.</li><li data-vi="Workflow LangGraph có trạng thái, với bước human-in-the-loop duyệt các giao dịch nhạy cảm.">Stateful LangGraph workflows with human-in-the-loop approval for sensitive transactions.</li><li data-vi="Dịch vụ FastAPI + SQLAlchemy bất đồng bộ cho checkpoint, lịch sử chat và điều phối.">Async FastAPI + SQLAlchemy services for checkpoints, chat history and orchestration.</li></ul></div>
+  <div class="cv-entry"><div class="cv-row"><h4 data-vi="Số hóa tài liệu thông minh">Intelligent document digitization</h4><span class="cv-date" data-vi="04/2026 – nay">04/2026 – present</span></div><p class="cv-sub" data-vi="YOLO · PaddleOCR · PicoDet · PaddlePaddle">YOLO · PaddleOCR · PicoDet · PaddlePaddle</p><ul><li data-vi="Phân tích bố cục bằng YOLO và PicoDet để phát hiện thành phần cấu trúc trong ảnh tài liệu.">Layout analysis with YOLO and PicoDet to detect structural elements in document images.</li><li data-vi="Nhận dạng chữ bằng PaddleOCR và tái dựng bố cục trang, giữ được định dạng phức tạp.">Text recognition with PaddleOCR and page-layout reconstruction that preserves complex formatting.</li></ul></div>
+  <div class="cv-entry"><div class="cv-row"><h4 data-vi="Định vị vùng trọng tâm trong phân loại ảnh">Image classification focal region locator</h4><span class="cv-date" data-vi="12/2025 – 03/2026">12/2025 – 03/2026</span></div><p class="cv-sub" data-vi="Explainable AI · Deep learning · Python">Explainable AI · Deep learning · Python</p><ul><li data-vi="Pipeline AI giải thích được, đánh dấu những vùng ảnh quyết định kết quả của bộ phân loại.">Explainable-AI pipeline that annotates the image regions driving a classifier’s decision.</li><li data-vi="Đánh giá tầm quan trọng của đặc trưng cấu trúc so với vùng chú ý của mô hình.">Evaluated structural feature importance against model attention.</li></ul></div>
+  <div class="cv-entry"><div class="cv-row"><h4 data-vi="Phát hiện viêm phổi từ ảnh X-quang ngực">Pneumonia detection from chest X-rays</h4><span class="cv-date" data-vi="03/2024 – 05/2025">03/2024 – 05/2025</span></div><p class="cv-sub" data-vi="CNN · ResNet · Python · Jupyter">CNN · ResNet · Python · Jupyter</p><ul><li data-vi="CNN dựa trên ResNet, có tiền xử lý và tăng cường dữ liệu; đánh giá bằng accuracy và recall.">ResNet-based CNN with preprocessing and data augmentation; evaluated with accuracy and recall.</li><li data-vi="Trực quan hóa vùng trọng tâm để giải thích từng dự đoán.">Focal-region visualizations to interpret each prediction.</li></ul></div>
+
+  <div class="cv-cols">
+    <div>
+      <h2 data-vi="Học vấn">Education</h2>
+      <div class="cv-entry"><div class="cv-row"><h4 data-vi="Trường ĐH Khoa học Tự nhiên, ĐHQGHN">VNU University of Science</h4><span class="cv-date">2022 – 2026</span></div><p class="cv-sub" data-vi="Khoa học máy tính và thông tin">Computer and Information Science</p></div>
+      <h2 data-vi="Thành tích">Recognition</h2>
+      <ul class="cv-plain"><li data-vi="Giải Ba Nghiên cứu khoa học cấp trường, 2025">Third Prize, University-Level Scientific Research, 2025</li><li data-vi="Chứng chỉ tiếng Anh VNU-EPT B1">VNU-EPT B1 English proficiency</li></ul>
+    </div>
+    <div>
+      <h2 data-vi="Kỹ năng">Skills</h2>
+      <dl class="cv-skills">
+        <dt data-vi="AI agent &amp; backend">AI agents & backend</dt><dd>LangChain, LangGraph, FastAPI, REST APIs, SQLAlchemy</dd>
+        <dt data-vi="Thị giác máy tính &amp; DL">Computer vision & DL</dt><dd>CNN, ResNet, YOLO, PaddleOCR, PicoDet, PaddlePaddle</dd>
+        <dt data-vi="Ngôn ngữ">Languages</dt><dd>Python, JavaScript, SQL, PHP, HTML/CSS</dd>
+        <dt data-vi="Frontend &amp; công cụ">Frontend & tools</dt><dd>Vue.js, Pinia, Git, Docker, Jupyter</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
 
 <script>
 {
@@ -476,7 +563,7 @@ footer{color:var(--mute);font-size:14px}
   let a = '';
   for (let i = 0; i < 12; i++) {
     const x = 236 + (i % 3) * 26, y = 28 + Math.floor(i / 3) * 34;
-    a += '<rect x="' + (x - 10) + '" y="' + (y - 10) + '" width="20" height="20" rx="4" fill="' + (i === 0 ? '#00a862' : '#26332d') + '" stroke="#3d5248"/>';
+    a += '<rect x="' + (x - 10) + '" y="' + (y - 10) + '" width="20" height="20" rx="4" fill="' + (i === 0 ? '#d6f57e' : '#26332d') + '" stroke="#3d5248"/>';
   }
   apps.innerHTML = a + '<text x="262" y="186" text-anchor="middle" style="font-size:10px;fill:#9db3a7">12 mini-apps</text>';
   const grid = document.getElementById('grid');
@@ -523,12 +610,14 @@ footer{color:var(--mute);font-size:14px}
   if (!reduce) {
     let wi = 0, ci = words[0].length, del = true;
     const tick = () => {
-      const w = words[wi];
+      const ws = window.__words || words;
+      if (window.__wordsReset) { window.__wordsReset = false; wi = 0; ci = ws[0].length; del = true; setTimeout(tick, 1800); return; }
+      const w = ws[wi % ws.length];
       ci += del ? -1 : 1;
       tEl.textContent = w.slice(0, ci);
       let wait = del ? 45 : 85;
       if (!del && ci === w.length) { del = true; wait = 1800; }
-      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; wait = 300; }
+      else if (del && ci === 0) { del = false; wi = (wi + 1) % ws.length; wait = 300; }
       setTimeout(tick, wait);
     };
     setTimeout(tick, 2200);
@@ -548,7 +637,7 @@ footer{color:var(--mute);font-size:14px}
   const make = () => { const n = Math.round(Math.min(90, W / 14)); flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .9, w: Math.random() * 6.28 })); };
   const frame = () => {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = matchMedia('(prefers-color-scheme: dark)').matches ? 'rgba(255,255,255,.8)' : 'rgba(150,190,175,.75)';
+    ctx.fillStyle = 'rgba(140,165,130,.6)';
     for (const f of flakes) {
       f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .4;
       if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
@@ -561,12 +650,12 @@ footer{color:var(--mute);font-size:14px}
   addEventListener('resize', () => { size(); make(); });
   document.addEventListener('visibilitychange', start);
   btn.textContent = on ? 'Snow: on' : 'Snow: off'; btn.setAttribute('aria-pressed', on);
-  btn.addEventListener('click', () => { on = !on; btn.textContent = on ? 'Snow: on' : 'Snow: off'; btn.setAttribute('aria-pressed', on); start(); });
+  btn.addEventListener('click', () => { on = !on; btn.textContent = window.__ui ? (on ? __ui().snowOn : __ui().snowOff) : (on ? 'Snow: on' : 'Snow: off'); btn.setAttribute('aria-pressed', on); start(); });
   const b = document.getElementById('copy');
   b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(document.getElementById('addr').textContent); b.textContent = 'Copied'; }
-    catch (e) { b.textContent = 'Select the address to copy'; }
-    setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+    try { await navigator.clipboard.writeText(document.getElementById('addr').textContent); b.textContent = window.__ui ? __ui().copied : 'Copied'; }
+    catch (e) { b.textContent = window.__ui ? __ui().copyFail : 'Select the address to copy'; }
+    setTimeout(() => { b.textContent = window.__ui ? __ui().copy : 'Copy email'; }, 2000);
   });
 }
 </script>
@@ -584,7 +673,7 @@ footer{color:var(--mute);font-size:14px}
 .path{--p:0}
 .path::before{transform:scaleX(var(--p));transform-origin:0 50%}
 .path div{transition:transform .5s,box-shadow .5s}
-.path div.lit{transform:translateY(-6px);box-shadow:0 12px 26px -16px rgba(0,120,60,.55);border-color:var(--green)}
+.path div.lit{transform:translateY(-6px);box-shadow:0 12px 26px -16px rgba(35,66,51,.5);border-color:var(--green)}
 .job ul{border-left-color:transparent;background:linear-gradient(var(--green),var(--green)) 0 0/2px calc(var(--jp,0)*100%) no-repeat}
 #contact h2{transition:letter-spacing 1s}
 #contact.in-view h2{letter-spacing:.01em}
@@ -635,11 +724,52 @@ footer{color:var(--mute);font-size:14px}
     document.querySelectorAll('.proj, .me-grid section').forEach(c => {
       c.addEventListener('mousemove', e => {
         const r = c.getBoundingClientRect();
-        c.style.backgroundImage = 'radial-gradient(420px circle at ' + (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px, rgba(0,168,98,.14), transparent 60%)';
+        c.style.backgroundImage = 'radial-gradient(420px circle at ' + (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px, rgba(214,245,126,.45), transparent 60%)';
       });
       c.addEventListener('mouseleave', () => { c.style.backgroundImage = ''; });
     });
   }
+}
+</script>
+
+<script>
+{
+  const root = document.documentElement;
+  const nodes = [...document.querySelectorAll('[data-vi]')];
+  nodes.forEach(n => { n.dataset.en = n.innerHTML; });
+  const hitl = document.querySelector('.node.hitl');
+  const ui = {
+    en: { title: 'Phạm Hoàng Anh | AI Engineer', desc: 'Portfolio of Phạm Hoàng Anh, AI engineer working on AI agents, computer vision and document AI. Hanoi, Vietnam.', snowOn: 'Snow: on', snowOff: 'Snow: off', copy: 'Copy email', copied: 'Copied', copyFail: 'Select the address to copy', badge: hitl.dataset.badge, words: ['AI agents', 'computer vision models', 'document AI pipelines'], pdf: 'CV_Pham_Hoang_Anh_EN' },
+    vi: { title: 'Phạm Hoàng Anh | Kỹ sư AI', desc: 'Portfolio của Phạm Hoàng Anh, kỹ sư AI làm về AI agent, thị giác máy tính và AI tài liệu. Hà Nội, Việt Nam.', snowOn: 'Tuyết: bật', snowOff: 'Tuyết: tắt', copy: 'Sao chép email', copied: 'Đã sao chép', copyFail: 'Hãy bôi đen địa chỉ để sao chép', badge: hitl.dataset.viBadge, words: ['AI agent', 'mô hình thị giác máy tính', 'pipeline AI tài liệu'], pdf: 'CV_Pham_Hoang_Anh_VI' }
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  let lang = saved || ((navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en');
+  window.__ui = () => ui[lang];
+  const snowbtn = document.getElementById('snowbtn'), copyBtn = document.getElementById('copy');
+  const apply = l => {
+    lang = l;
+    const u = ui[l];
+    nodes.forEach(n => { n.innerHTML = l === 'vi' ? n.dataset.vi : n.dataset.en; });
+    root.lang = l;
+    document.title = u.title;
+    document.querySelector('meta[name="description"]').content = u.desc;
+    hitl.dataset.badge = u.badge;
+    snowbtn.textContent = snowbtn.getAttribute('aria-pressed') === 'true' ? u.snowOn : u.snowOff;
+    copyBtn.textContent = u.copy;
+    const tEl = document.getElementById('type');
+    tEl.textContent = u.words[0];
+    window.__words = u.words; window.__wordsReset = true;
+    document.querySelectorAll('#langbtn span').forEach(s => s.classList.toggle('on', s.dataset.l === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  document.getElementById('langbtn').addEventListener('click', () => apply(lang === 'en' ? 'vi' : 'en'));
+  // export CV as PDF through the browser's print dialog
+  let prevTitle = '';
+  const printCV = () => { prevTitle = document.title; document.title = ui[lang].pdf; window.print(); };
+  addEventListener('afterprint', () => { if (prevTitle) { document.title = prevTitle; prevTitle = ''; } });
+  document.querySelectorAll('.cvdl').forEach(b => b.addEventListener('click', printCV));
+  apply(lang);
 }
 </script>
 </body>
