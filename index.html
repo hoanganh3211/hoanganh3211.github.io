@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phạm Hoàng Anh | AI Engineer</title>
+<meta name="description" content="Portfolio of Phạm Hoàng Anh, AI engineer working on AI agents, computer vision and document AI. Hanoi, Vietnam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f1eb);--mute:light-dark(#4b5058,#9db3a7);--mist:light-dark(#eafaf2,#0c2118);--line:light-dark(#e2e5e8,#1c3529);--green:#00a862;--card:light-dark(#fff,#07130d)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+ul{margin:0;padding-left:1.1em}li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid var(--line)}
+nav .me{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav .links a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav .links a:hover{color:var(--ink);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,56px);line-height:1.05}
+.role{font-size:clamp(19px,2vw,22px);margin:14px 0 20px}
+.lead{color:var(--mute);max-width:34em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border:1px solid var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:28px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:500}
+.panel{background:var(--green);border-radius:10px;padding:clamp(18px,3vw,32px)}
+.flow{display:grid;gap:0}
+.node{background:var(--card);color:var(--ink);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.45}
+.node b{display:block;font-weight:600;font-size:15px}
+.node.dark{background:#0b0b10;color:#fff}
+.node.dark span{color:#b9c2cc}
+.node span{color:var(--mute)}
+.pipe{width:2px;height:18px;background:#0b0b10;margin-left:26px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.node.hitl{outline:2px solid #0b0b10;outline-offset:-2px}
+.cat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:8px}
+.cat i{aspect-ratio:1;background:#1f8f5c;border-radius:2px}
+.cap{color:#04331f;font-size:13px;margin:14px 0 0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.split{grid-template-columns:minmax(0,1fr)}}
+#work{border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,64px);padding-block:32px;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{font-size:clamp(21px,2.2vw,26px)}
+.when{color:var(--mute);font-size:14px;margin:8px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:4px;background:var(--mist)}
+.sum{font-size:17px;margin:0 0 12px}
+.proj ul{color:var(--mute)}
+.proj.lead-proj{background:var(--mist);border-radius:10px;padding:clamp(20px,3vw,32px);border:0;margin-bottom:8px}
+.proj.lead-proj .tags span{background:var(--bg)}
+.flag{display:inline-block;font-size:13px;font-weight:500;color:#04331f;background:var(--green);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+@media(max-width:720px){.proj{grid-template-columns:minmax(0,1fr)}}
+#experience{background:var(--mist)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,64px)}
+.job h3{font-size:clamp(21px,2.2vw,26px)}
+.job ul{color:var(--mute)}
+@media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
+#me{border-top:1px solid var(--line)}
+.me-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.me-grid section{border-top:1px solid var(--ink);padding-top:16px}
+.me-grid h3{font-size:20px;margin-bottom:10px}
+.me-grid p{margin:0 0 8px;color:var(--mute)}
+.me-grid ul{color:var(--mute)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.path div{background:var(--mist);border-radius:6px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.path b{display:block;font-weight:600;margin-bottom:4px}
+@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.about h3{font-size:20px;margin-bottom:12px}
+.edu p{margin:0 0 6px}
+.edu .when{margin:0 0 16px}
+dl.sk{margin:0;display:grid;gap:16px}
+dl.sk dt{font-weight:600;font-size:15px}
+dl.sk dd{margin:2px 0 0;color:var(--mute)}
+@media(max-width:720px){.about{grid-template-columns:minmax(0,1fr)}}
+#contact{background:#0b0b10;color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+#contact p{color:#b9c2cc;margin:0;max-width:32em}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail a{font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere}
+.mail button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #3a3f47;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.mail button:hover{border-color:#fff}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:720px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-block:0">
+  <nav class="wrap" aria-label="Main">
+    <a class="me" href="#top">Phạm Hoàng Anh</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#me">Beyond the CV</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Phạm Hoàng Anh</h1>
+      <p class="role">AI engineer working on agents, computer vision and document AI.</p>
+      <p class="lead">I build AI agents that call real backend services safely, and vision models that can show why they made a decision. Most recently an AI intern at Vin Smart Future. Computer and Information Science at VNU University of Science, Hanoi.</p>
+      <div class="cta">
+        <a class="btn" href="#work">See selected work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <span><b>Based in</b> Hanoi, Vietnam</span>
+        <span><b>Focus</b> LangGraph agents · CV · OCR</span>
+        <span><b>Open to</b> AI engineering roles</span>
+      </div>
+    </div>
+
+    <figure class="panel" style="margin:0" aria-label="How the AI Agent Concierge handles a request">
+      <div class="flow">
+        <div class="node"><b>User request</b><span>“Book a table for four tonight and pay from my wallet.”</span></div>
+        <div class="pipe"></div>
+        <div class="node dark"><b>Agent graph · LangGraph</b><span>Understands the intent, plans the steps, keeps state between turns</span>
+          <div class="cat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span style="font-size:13px">Routes against one OpenAPI catalog covering 12 mini-apps</span>
+        </div>
+        <div class="pipe"></div>
+        <div class="split">
+          <div class="node"><b>Booking</b><span>Safe call, runs directly</span></div>
+          <div class="node hitl"><b>Payment</b><span>Paused until the user approves</span></div>
+        </div>
+        <div class="pipe"></div>
+        <div class="node"><b>FastAPI services</b><span>Async endpoints; checkpoints and chat history in SQLAlchemy</span></div>
+      </div>
+      <figcaption class="cap">Flagship project: AI Agent Concierge. The request shown is an illustrative example.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="proj lead-proj">
+      <div>
+        <span class="flag">Flagship</span>
+        <h3>AI Agent Concierge for a super app</h3>
+        <p class="when">06/2026 – present</p>
+        <div class="tags"><span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>SQLAlchemy</span><span>OpenAPI</span></div>
+      </div>
+      <div>
+        <p class="sum">One conversational agent in front of 12 mini-apps. It reads a central OpenAPI catalog to decide which endpoint should handle a request, and stops for the user’s approval before anything sensitive runs.</p>
+        <ul>
+          <li>Dynamic routing that maps natural-language requests to the right API endpoint using centralized OpenAPI specifications.</li>
+          <li>Stateful LangGraph workflows with human-in-the-loop authorization for sensitive transactions.</li>
+          <li>Asynchronous REST APIs in FastAPI and SQLAlchemy for agent checkpoints, chat history and orchestration.</li>
+          <li>Agent logic kept separate from service code, so more mini-apps can be plugged in without reworking the agent.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Intelligent document digitization</h3>
+        <p class="when">04/2026 – present</p>
+        <div class="tags"><span>YOLO</span><span>PaddleOCR</span><span>PicoDet</span><span>PaddlePaddle</span></div>
+      </div>
+      <div>
+        <p class="sum">Turns photographed or scanned documents back into structured text while keeping the original layout.</p>
+        <ul>
+          <li>Researched document layout analysis for extracting text and structural information.</li>
+          <li>Integrated YOLO-based models to detect structural objects in document images.</li>
+          <li>Used PaddleOCR for text recognition and PicoDet for document element detection.</li>
+          <li>Rebuilt page layouts from images to preserve complex formatting.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Image classification focal region locator</h3>
+        <p class="when">12/2025 – 03/2026</p>
+        <div class="tags"><span>Explainable AI</span><span>Deep learning</span><span>Python</span></div>
+      </div>
+      <div>
+        <p class="sum">An explainable-AI pipeline that shows which regions of an image drove a classifier’s decision.</p>
+        <ul>
+          <li>Extracted structural image features and annotated the regions that matter most.</li>
+          <li>Evaluated results by analysing structural feature importance against model attention.</li>
+          <li>Produced human-readable visual explanations of how the model behaves.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Pneumonia detection from chest X-rays</h3>
+        <p class="when">03/2024 – 05/2025</p>
+        <div class="tags"><span>CNN</span><span>ResNet</span><span>Python</span><span>Jupyter</span></div>
+      </div>
+      <div>
+        <p class="sum">A ResNet-based CNN that classifies chest X-rays for pneumonia, with focal-region maps showing what the model looked at.</p>
+        <ul>
+          <li>Image preprocessing and data augmentation to help the model generalize.</li>
+          <li>Focal-region visualizations to interpret which image areas influenced each prediction.</li>
+          <li>Tuned hyperparameters and evaluated with accuracy, recall and other classification metrics.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <div>
+        <h3>Vin Smart Future</h3>
+        <p class="when" style="margin-bottom:0">AI Intern · Hanoi<br>07/2026 – 10/2026</p>
+      </div>
+      <ul>
+        <li>Built and evaluated AI agent workflows that turn natural-language requests into multi-step tasks.</li>
+        <li>Connected AI models to backend services and application workflows with Python, LangChain, LangGraph, FastAPI and REST APIs.</li>
+        <li>Tested agent behaviour, analysed failure cases, and improved reliability, response quality and task execution.</li>
+        <li>Worked with the team to integrate AI capabilities into product workflows and evaluate system performance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="me">
+  <div class="wrap">
+    <h2>Beyond the CV</h2>
+    <div class="me-grid">
+      <section>
+        <h3>Who I am</h3>
+        <p>A Computer and Information Science student in Hanoi who likes turning AI research ideas into software that other people can actually use. I care about systems that explain themselves: agents that ask before acting, and vision models that point at what they saw.</p>
+        <p>Outside of work I read, study algorithms for their own sake, and solve LeetCode problems. I like to understand why a method works before I use it, and I prefer small, careful steps over quick hacks.</p>
+      </section>
+      <section>
+        <h3>Strengths</h3>
+        <ul>
+          <li>Designing agent workflows with state, routing and human approval steps.</li>
+          <li>Connecting AI models to backend services through FastAPI and OpenAPI.</li>
+          <li>Computer vision pipelines: detection, OCR and layout reconstruction.</li>
+          <li>Making model behaviour explainable, and testing failure cases to improve reliability.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>What I can share with the team</h3>
+        <ul>
+          <li>Building an agent with LangGraph and LangChain, from intent routing to checkpoints.</li>
+          <li>Human-in-the-loop design for sensitive actions.</li>
+          <li>Starting a document-AI pipeline with PaddleOCR and YOLO.</li>
+          <li>Explaining CNN predictions with focal-region visualizations.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>What I want to develop</h3>
+        <ul>
+          <li>Evaluating agents systematically, with measurable quality metrics.</li>
+          <li>Deploying and monitoring AI services in production.</li>
+          <li>Working with LLM and multimodal models at larger scale.</li>
+          <li>Writing and presenting technical work with more rigor.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Fun fact</h3>
+        <p>My projects trace a path from teaching models to see to teaching them to act. I started with a classifier that reads chest X-rays, moved on to showing why a model made its call, and now build agents that decide what to do and know when to stop and ask.</p>
+      </section>
+    </div>
+    <h3 style="margin:40px 0 10px">The next three years</h3>
+    <div class="path">
+      <div><b>Year 1</b>Work as an AI engineer on a product team: ship LangGraph and FastAPI agent features to real users and learn how to measure their quality.</div>
+      <div><b>Year 2</b>Own an end-to-end AI service, from evaluation and deployment to monitoring, and bring document AI and vision into the same products.</div>
+      <div><b>Year 3</b>Lead the technical design of agent and vision systems, set reliability standards for the team, and mentor newer engineers.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <div class="edu">
+        <p style="font-size:17px;margin-bottom:28px">I’m most interested in AI that has to work inside real products: agents that call APIs and need guardrails, and vision systems that people can check rather than just trust.</p>
+        <h3>Education</h3>
+        <p><b style="font-weight:600">VNU University of Science</b> (Đại học Khoa học Tự nhiên)</p>
+        <p class="when">Computer and Information Science · 2022 – 2026</p>
+        <h3>Recognition</h3>
+        <ul>
+          <li>Third Prize, University-Level Scientific Research, 2025</li>
+          <li>VNU-EPT B1 English proficiency</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Skills</h3>
+        <dl class="sk">
+          <div><dt>AI agents and backend</dt><dd>LangChain, LangGraph, FastAPI, REST APIs, SQLAlchemy</dd></div>
+          <div><dt>Computer vision and deep learning</dt><dd>CNN, ResNet, YOLO, PaddleOCR, PicoDet, PaddlePaddle</dd></div>
+          <div><dt>Languages</dt><dd>Python, JavaScript, SQL, PHP, HTML/CSS</dd></div>
+          <div><dt>Frontend and tools</dt><dd>Vue.js, Pinia, Git, Docker, Jupyter</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 style="margin-bottom:14px">Contact</h2>
+      <p>Hiring for AI engineering, or want to talk about agents or document AI? Email is the best way to reach me.</p>
+    </div>
+    <div class="mail">
+      <a href="mailto:phamhoanganh_t67@hus.edu.vn" id="addr">phamhoanganh_t67@hus.edu.vn</a>
+      <button type="button" id="copy">Copy email</button>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+    <span>© 2026 Phạm Hoàng Anh</span>
+    <span>Hanoi, Vietnam</span>
+  </div>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('addr').textContent);
+      b.textContent = 'Copied';
+    } catch (e) {
+      b.textContent = 'Select the address to copy';
+    }
+    setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
