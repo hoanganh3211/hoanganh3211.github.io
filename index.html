@@ -7,116 +7,170 @@
 <meta name="description" content="Portfolio of Phạm Hoàng Anh, AI engineer working on AI agents, computer vision and document AI. Hanoi, Vietnam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f1eb);--mute:light-dark(#4b5058,#9db3a7);--mist:light-dark(#eafaf2,#0c2118);--line:light-dark(#e2e5e8,#1c3529);--green:#00a862;--card:light-dark(#fff,#07130d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f1eb);--mute:light-dark(#4b5058,#9db3a7);--mist:light-dark(#eafaf2,#0c2118);--line:light-dark(#e2e5e8,#1c3529);--green:#00a862;--red:#d62839;--gold:#f4b400;--card:light-dark(#fff,#07130d)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0}
 h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 ul{margin:0;padding-left:1.1em}li{margin:4px 0}
-nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-block:20px;border-bottom:1px solid var(--line)}
-nav .me{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;text-decoration:none}
-nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
-nav .links a{text-decoration:none;color:var(--mute);padding:10px 0}
-nav .links a:hover{color:var(--ink);text-decoration:underline}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--green),var(--red));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-color:var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+nav .me{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center}
+nav .links a{text-decoration:none;color:var(--mute);padding:10px 0;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--green);transform:scaleX(0);transition:transform .25s}
+nav .links a:hover,nav .links a.on{color:var(--ink)}
+nav .links a:hover::after,nav .links a.on::after{transform:scaleX(1)}
+#snowbtn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+#snowbtn:hover{border-color:var(--ink)}
+@media(max-width:600px){nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}nav .links>*{flex:none}nav{padding-block:10px 0}}
+.tree{width:18px;height:20px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,5.4vw,56px);line-height:1.05}
-.role{font-size:clamp(19px,2vw,22px);margin:14px 0 20px}
+.hero h1{font-size:clamp(42px,6vw,64px);line-height:1.02;font-weight:700}
+.hello{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--mist);margin-bottom:18px}
+.hello i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
+.role{font-size:clamp(19px,2vw,23px);margin:16px 0 20px}
+.role span{color:var(--green);border-right:2px solid var(--green);padding-right:3px;animation:caret 1s steps(1) infinite}
 .lead{color:var(--mute);max-width:34em;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border:1px solid var(--ink);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:28px;color:var(--mute);font-size:15px}
 .facts b{color:var(--ink);font-weight:500}
-.panel{background:var(--green);border-radius:10px;padding:clamp(18px,3vw,32px)}
-.flow{display:grid;gap:0}
-.node{background:var(--card);color:var(--ink);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.45}
+.panel{position:relative;background:var(--green);border-radius:14px;padding:clamp(28px,3.4vw,40px) clamp(18px,3vw,32px) clamp(18px,3vw,28px);margin:0;transition:transform .2s ease-out;transform-style:preserve-3d}
+.lights{position:absolute;top:-6px;left:14px;right:14px;height:26px;display:flex;justify-content:space-between;pointer-events:none}
+.lights::before{content:"";position:absolute;left:-6px;right:-6px;top:0;height:16px;border-bottom:2px solid #0b0b10;border-radius:0 0 50% 50%}
+.lights i{position:relative;top:12px;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink 1.4s infinite;animation-delay:var(--d)}
+.flow{display:grid}
+.node{background:var(--card);color:var(--ink);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45;position:relative}
 .node b{display:block;font-weight:600;font-size:15px}
 .node.dark{background:#0b0b10;color:#fff}
 .node.dark span{color:#b9c2cc}
 .node span{color:var(--mute)}
-.pipe{width:2px;height:18px;background:#0b0b10;margin-left:26px}
+.pipe{width:2px;height:22px;background:#0b0b10;margin-left:26px;position:relative;overflow:visible}
+.pipe::after{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:drop 1.6s linear infinite;animation-delay:var(--d,0s)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .node.hitl{outline:2px solid #0b0b10;outline-offset:-2px}
+.node.hitl::after{content:"Waiting for approval";position:absolute;right:8px;top:-10px;font-size:11px;background:var(--red);color:#fff;padding:1px 7px;border-radius:999px;animation:blink 2s infinite}
 .cat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:8px}
-.cat i{aspect-ratio:1;background:#1f8f5c;border-radius:2px}
+.cat i{aspect-ratio:1;background:#1f8f5c;border-radius:2px;animation:scan 2.4s infinite;animation-delay:calc(var(--n)*.12s)}
 .cap{color:#04331f;font-size:13px;margin:14px 0 0}
+@keyframes blink{50%{opacity:.35}}
+@keyframes caret{50%{border-color:transparent}}
+@keyframes drop{from{top:-4px;opacity:0}20%{opacity:1}80%{opacity:1}to{top:18px;opacity:0}}
+@keyframes scan{0%,70%,100%{background:#1f8f5c}10%{background:#7dffc0}}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.split{grid-template-columns:minmax(0,1fr)}}
-#work{border-top:1px solid var(--line)}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,64px);padding-block:32px;border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0}
-.proj h3{font-size:clamp(21px,2.2vw,26px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.stats div{background:var(--bg);padding:22px clamp(12px,2vw,24px)}
+.stats b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(32px,4vw,46px);font-weight:700;color:var(--green);line-height:1}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(24px,5vw,64px);padding:clamp(20px,3vw,36px);border-radius:14px;margin-bottom:22px;background:var(--mist);transition:transform .3s,box-shadow .3s;align-items:start}
+.proj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,80,40,.45)}
+.proj h3{font-size:clamp(22px,2.4vw,28px)}
 .when{color:var(--mute);font-size:14px;margin:8px 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:13px;padding:3px 9px;border-radius:4px;background:var(--mist)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:4px;background:var(--bg)}
 .sum{font-size:17px;margin:0 0 12px}
 .proj ul{color:var(--mute)}
-.proj.lead-proj{background:var(--mist);border-radius:10px;padding:clamp(20px,3vw,32px);border:0;margin-bottom:8px}
-.proj.lead-proj .tags span{background:var(--bg)}
-.flag{display:inline-block;font-size:13px;font-weight:500;color:#04331f;background:var(--green);border-radius:4px;padding:2px 8px;margin-bottom:10px}
-@media(max-width:720px){.proj{grid-template-columns:minmax(0,1fr)}}
+.flag{display:inline-block;font-size:13px;font-weight:500;color:#fff;background:var(--red);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+.viz{background:#0b0b10;border-radius:10px;overflow:hidden;aspect-ratio:16/10}
+.viz svg{display:block;width:100%;height:100%}
+.viz text{font:12px Inter,system-ui,sans-serif;fill:#e6f1eb}
+.vcap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.scanl{animation:scanl 3.2s ease-in-out infinite}
+.box{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 3.2s ease-in-out infinite}
+.heat{animation:pulse 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.dot{animation:move 3s linear infinite}
+.bar{animation:grow 3s ease-out infinite;transform-box:fill-box;transform-origin:left}
+@keyframes scanl{0%{transform:translateY(0)}50%{transform:translateY(170px)}100%{transform:translateY(0)}}
+@keyframes draw{0%,15%{stroke-dashoffset:400}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:400}}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.12)}}
+@keyframes move{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes grow{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+@media(max-width:780px){.proj{grid-template-columns:minmax(0,1fr)}}
 #experience{background:var(--mist)}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,64px)}
-.job h3{font-size:clamp(21px,2.2vw,26px)}
-.job ul{color:var(--mute)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,5vw,64px);position:relative}
+.job h3{font-size:clamp(22px,2.4vw,28px)}
+.job ul{color:var(--mute);list-style:none;padding:0;border-left:2px solid var(--green)}
+.job li{padding:6px 0 6px 20px;position:relative}
+.job li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
 @media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
-#me{border-top:1px solid var(--line)}
-.me-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.me-grid section{border-top:1px solid var(--ink);padding-top:16px}
+.me-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.me-grid section{background:var(--mist);border-radius:12px;padding:22px;transition:transform .3s}
+.me-grid section:hover{transform:translateY(-4px)}
 .me-grid h3{font-size:20px;margin-bottom:10px}
 .me-grid p{margin:0 0 8px;color:var(--mute)}
 .me-grid ul{color:var(--mute)}
-.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.path div{background:var(--mist);border-radius:6px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.me-grid .fun{background:var(--green);color:#04331f}
+.me-grid .fun p{color:#04331f}
+.path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.path::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:linear-gradient(90deg,var(--green),var(--red))}
+.path div{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:44px 16px 16px;font-size:15px}
+.path div::before{content:attr(data-y);position:absolute;top:6px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;display:grid;place-items:center;font-size:13px}
 .path b{display:block;font-weight:600;margin-bottom:4px}
-@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.path{grid-template-columns:minmax(0,1fr)}.path::before{display:none}}
+#about{background:var(--mist)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 .about h3{font-size:20px;margin-bottom:12px}
 .edu p{margin:0 0 6px}
 .edu .when{margin:0 0 16px}
-dl.sk{margin:0;display:grid;gap:16px}
-dl.sk dt{font-weight:600;font-size:15px}
-dl.sk dd{margin:2px 0 0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.chips span:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.skl{font-weight:600;font-size:15px}
 @media(max-width:720px){.about{grid-template-columns:minmax(0,1fr)}}
-#contact{background:#0b0b10;color:#fff}
-#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+#contact{background:#0b0b10;color:#fff;position:relative;overflow:hidden}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;position:relative}
 #contact p{color:#b9c2cc;margin:0;max-width:32em}
+#contact h2{font-size:clamp(34px,5vw,56px);font-weight:700}
 .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mail a{font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere}
-.mail button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #3a3f47;background:transparent;color:#fff;font:inherit;cursor:pointer}
-.mail button:hover{border-color:#fff}
+.mail button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #3a3f47;background:transparent;color:#fff;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.mail button:hover{background:var(--green);border-color:var(--green)}
+.hills{position:absolute;left:0;right:0;bottom:0;height:60px;pointer-events:none}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:720px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="band" style="padding-block:0">
+<div id="prog"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top band" style="padding-block:0">
   <nav class="wrap" aria-label="Main">
-    <a class="me" href="#top">Phạm Hoàng Anh</a>
+    <a class="me" href="#top"><svg class="tree" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1l4 6h-2l4 6h-3l4 5H2l4-5H3l4-6H5z" fill="#00a862"/><rect x="8" y="17" width="2" height="3" fill="#8a5a2b"/><circle cx="9" cy="1.5" r="1.5" fill="#f4b400"/></svg>Phạm Hoàng Anh</a>
     <div class="links">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#me">Beyond the CV</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <button type="button" id="snowbtn" aria-pressed="true">Snow: on</button>
     </div>
   </nav>
 </header>
 
 <section class="band" id="top">
   <div class="wrap hero">
-    <div>
+    <div class="rv">
+      <span class="hello"><i></i>Merry Christmas from Hanoi</span>
       <h1>Phạm Hoàng Anh</h1>
-      <p class="role">AI engineer working on agents, computer vision and document AI.</p>
+      <p class="role">AI engineer building <span id="type">AI agents</span></p>
       <p class="lead">I build AI agents that call real backend services safely, and vision models that can show why they made a decision. Most recently an AI intern at Vin Smart Future. Computer and Information Science at VNU University of Science, Hanoi.</p>
       <div class="cta">
         <a class="btn" href="#work">See selected work</a>
@@ -129,20 +183,23 @@ footer{color:var(--mute);font-size:14px}
       </div>
     </div>
 
-    <figure class="panel" style="margin:0" aria-label="How the AI Agent Concierge handles a request">
+    <figure class="panel rv" id="panel" aria-label="How the AI Agent Concierge handles a request">
+      <div class="lights" aria-hidden="true">
+        <i style="--c:#d62839;--d:0s"></i><i style="--c:#f4b400;--d:.3s"></i><i style="--c:#fff;--d:.6s"></i><i style="--c:#d62839;--d:.9s"></i><i style="--c:#f4b400;--d:.2s"></i><i style="--c:#fff;--d:.5s"></i><i style="--c:#d62839;--d:.8s"></i><i style="--c:#f4b400;--d:.1s"></i><i style="--c:#fff;--d:.4s"></i><i style="--c:#d62839;--d:.7s"></i>
+      </div>
       <div class="flow">
         <div class="node"><b>User request</b><span>“Book a table for four tonight and pay from my wallet.”</span></div>
         <div class="pipe"></div>
         <div class="node dark"><b>Agent graph · LangGraph</b><span>Understands the intent, plans the steps, keeps state between turns</span>
-          <div class="cat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cat" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
           <span style="font-size:13px">Routes against one OpenAPI catalog covering 12 mini-apps</span>
         </div>
-        <div class="pipe"></div>
+        <div class="pipe" style="--d:.5s"></div>
         <div class="split">
           <div class="node"><b>Booking</b><span>Safe call, runs directly</span></div>
           <div class="node hitl"><b>Payment</b><span>Paused until the user approves</span></div>
         </div>
-        <div class="pipe"></div>
+        <div class="pipe" style="--d:1s"></div>
         <div class="node"><b>FastAPI services</b><span>Async endpoints; checkpoints and chat history in SQLAlchemy</span></div>
       </div>
       <figcaption class="cap">Flagship project: AI Agent Concierge. The request shown is an illustrative example.</figcaption>
@@ -150,18 +207,23 @@ footer{color:var(--mute);font-size:14px}
   </div>
 </section>
 
+<div class="band" style="padding-block:0"><div class="stats wrap rv">
+  <div><b data-to="4">4</b><span>AI projects shipped or in progress</span></div>
+  <div><b data-to="12">12</b><span>mini-apps behind one agent</span></div>
+  <div><b data-to="3">3</b><span>months as an AI intern</span></div>
+  <div><b data-to="2025">2025</b><span>Third Prize, university research</span></div>
+</div></div>
+
 <section class="band" id="work">
   <div class="wrap">
-    <h2>Selected work</h2>
+    <h2 class="rv">Selected work</h2>
 
-    <article class="proj lead-proj">
+    <article class="proj rv">
       <div>
         <span class="flag">Flagship</span>
         <h3>AI Agent Concierge for a super app</h3>
         <p class="when">06/2026 – present</p>
         <div class="tags"><span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>SQLAlchemy</span><span>OpenAPI</span></div>
-      </div>
-      <div>
         <p class="sum">One conversational agent in front of 12 mini-apps. It reads a central OpenAPI catalog to decide which endpoint should handle a request, and stops for the user’s approval before anything sensitive runs.</p>
         <ul>
           <li>Dynamic routing that maps natural-language requests to the right API endpoint using centralized OpenAPI specifications.</li>
@@ -170,15 +232,26 @@ footer{color:var(--mute);font-size:14px}
           <li>Agent logic kept separate from service code, so more mini-apps can be plugged in without reworking the agent.</li>
         </ul>
       </div>
+      <div>
+        <div class="viz">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Agent routing a request to one of twelve mini-apps">
+            <circle cx="60" cy="100" r="30" fill="#00a862"/><text x="60" y="97" text-anchor="middle" style="font-weight:600;fill:#04331f">Agent</text><text x="60" y="112" text-anchor="middle" style="fill:#04331f;font-size:10px">LangGraph</text>
+            <g id="apps"></g>
+            <rect x="110" y="168" width="100" height="22" rx="11" fill="#d62839"/><text x="160" y="183" text-anchor="middle" style="font-size:11px">HITL approval</text>
+            <path d="M90 100 C150 100 180 40 236 40" fill="none" stroke="#00a862" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle r="5" fill="#fff" class="dot" style="offset-path:path('M90 100 C150 100 180 40 236 40')"/>
+            <text x="20" y="22">Request</text><path d="M30 30 L45 72" stroke="#9db3a7" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <p class="vcap">The agent picks one endpoint from the shared catalog; payments pass a human approval step first.</p>
+      </div>
     </article>
 
-    <article class="proj">
+    <article class="proj rv">
       <div>
         <h3>Intelligent document digitization</h3>
         <p class="when">04/2026 – present</p>
         <div class="tags"><span>YOLO</span><span>PaddleOCR</span><span>PicoDet</span><span>PaddlePaddle</span></div>
-      </div>
-      <div>
         <p class="sum">Turns photographed or scanned documents back into structured text while keeping the original layout.</p>
         <ul>
           <li>Researched document layout analysis for extracting text and structural information.</li>
@@ -187,15 +260,38 @@ footer{color:var(--mute);font-size:14px}
           <li>Rebuilt page layouts from images to preserve complex formatting.</li>
         </ul>
       </div>
+      <div>
+        <div class="viz">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Document page with detected title, text, table and figure regions">
+            <rect x="24" y="12" width="140" height="178" rx="4" fill="#f4f6f5"/>
+            <rect x="36" y="24" width="90" height="10" fill="#9aa3a0"/>
+            <g fill="#c9d0cd"><rect x="36" y="44" width="116" height="5"/><rect x="36" y="54" width="110" height="5"/><rect x="36" y="64" width="116" height="5"/><rect x="36" y="74" width="80" height="5"/></g>
+            <g stroke="#c9d0cd" fill="none"><rect x="36" y="90" width="116" height="40"/><path d="M36 103h116M36 116h116M75 90v40M114 90v40"/></g>
+            <rect x="36" y="140" width="56" height="40" fill="#c9d0cd"/><path d="M40 176l14-18 10 10 10-14 14 22z" fill="#9aa3a0"/>
+            <g fill="none" stroke-width="2">
+              <rect class="box" x="32" y="20" width="98" height="18" stroke="#f4b400"/>
+              <rect class="box" x="32" y="40" width="124" height="44" stroke="#00a862" style="animation-delay:.2s"/>
+              <rect class="box" x="32" y="86" width="124" height="48" stroke="#4da3ff" style="animation-delay:.4s"/>
+              <rect class="box" x="32" y="136" width="64" height="48" stroke="#d62839" style="animation-delay:.6s"/>
+            </g>
+            <rect class="scanl" x="24" y="12" width="140" height="3" fill="#00a862" opacity=".8"/>
+            <path d="M174 100h20" stroke="#9db3a7" stroke-width="2"/><path d="M190 95l6 5-6 5" fill="none" stroke="#9db3a7" stroke-width="2"/>
+            <text x="206" y="38" style="fill:#f4b400">Title</text>
+            <text x="206" y="74" style="fill:#00a862">Text block</text>
+            <text x="206" y="112" style="fill:#4da3ff">Table</text>
+            <text x="206" y="160" style="fill:#d62839">Figure</text>
+            <text x="206" y="186" style="fill:#9db3a7;font-size:10px">→ layout rebuilt</text>
+          </svg>
+        </div>
+        <p class="vcap">Detectors find layout regions, OCR reads the text, then the page is rebuilt with its structure intact.</p>
+      </div>
     </article>
 
-    <article class="proj">
+    <article class="proj rv">
       <div>
         <h3>Image classification focal region locator</h3>
         <p class="when">12/2025 – 03/2026</p>
         <div class="tags"><span>Explainable AI</span><span>Deep learning</span><span>Python</span></div>
-      </div>
-      <div>
         <p class="sum">An explainable-AI pipeline that shows which regions of an image drove a classifier’s decision.</p>
         <ul>
           <li>Extracted structural image features and annotated the regions that matter most.</li>
@@ -203,15 +299,25 @@ footer{color:var(--mute);font-size:14px}
           <li>Produced human-readable visual explanations of how the model behaves.</li>
         </ul>
       </div>
+      <div>
+        <div class="viz">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Image grid with a highlighted focal region">
+            <g id="grid"></g>
+            <rect x="148" y="52" width="88" height="76" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="150" y="44">Focal region</text>
+            <text x="24" y="190" style="fill:#9db3a7;font-size:10px">Low attention</text>
+            <text x="296" y="190" text-anchor="end" style="fill:#f4b400;font-size:10px">High attention</text>
+          </svg>
+        </div>
+        <p class="vcap">Each cell shows how much it influenced the prediction; the brightest area is marked as the focal region.</p>
+      </div>
     </article>
 
-    <article class="proj">
+    <article class="proj rv">
       <div>
         <h3>Pneumonia detection from chest X-rays</h3>
         <p class="when">03/2024 – 05/2025</p>
         <div class="tags"><span>CNN</span><span>ResNet</span><span>Python</span><span>Jupyter</span></div>
-      </div>
-      <div>
         <p class="sum">A ResNet-based CNN that classifies chest X-rays for pneumonia, with focal-region maps showing what the model looked at.</p>
         <ul>
           <li>Image preprocessing and data augmentation to help the model generalize.</li>
@@ -219,14 +325,34 @@ footer{color:var(--mute);font-size:14px}
           <li>Tuned hyperparameters and evaluated with accuracy, recall and other classification metrics.</li>
         </ul>
       </div>
+      <div>
+        <div class="viz">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Stylized chest X-ray with a heat map, feeding a ResNet classifier">
+            <defs><radialGradient id="hg"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".95"/><stop offset=".5" stop-color="#f4b400" stop-opacity=".55"/><stop offset="1" stop-color="#f4b400" stop-opacity="0"/></radialGradient></defs>
+            <rect x="20" y="16" width="140" height="168" rx="6" fill="#1a2420"/>
+            <path d="M88 40 C60 40 44 80 46 130 C47 160 70 168 84 156 C88 120 88 80 88 40Z" fill="#55625d"/>
+            <path d="M92 40 C120 40 136 80 134 130 C133 160 110 168 96 156 C92 120 92 80 92 40Z" fill="#55625d"/>
+            <path d="M90 28v120" stroke="#8a948f" stroke-width="4"/>
+            <g stroke="#3b4642" stroke-width="2" fill="none"><path d="M50 70q40 -14 80 0"/><path d="M48 92q42 -14 84 0"/><path d="M48 114q42 -14 84 0"/></g>
+            <ellipse class="heat" cx="114" cy="128" rx="26" ry="22" fill="url(#hg)"/>
+            <path d="M168 100h18" stroke="#9db3a7" stroke-width="2"/><path d="M182 95l6 5-6 5" fill="none" stroke="#9db3a7" stroke-width="2"/>
+            <g fill="#00a862"><rect x="196" y="60" width="10" height="80" rx="2"/><rect x="210" y="70" width="10" height="60" rx="2" opacity=".8"/><rect x="224" y="80" width="10" height="40" rx="2" opacity=".6"/><rect x="238" y="88" width="10" height="24" rx="2" opacity=".4"/></g>
+            <text x="196" y="52">ResNet</text>
+            <text x="258" y="84" style="font-size:11px">Pneumonia</text><rect class="bar" x="258" y="90" width="48" height="6" rx="3" fill="#d62839"/>
+            <text x="258" y="118" style="font-size:11px">Normal</text><rect class="bar" x="258" y="124" width="14" height="6" rx="3" fill="#9db3a7"/>
+            <text x="20" y="196" style="fill:#9db3a7;font-size:10px">Illustration, not a real patient image</text>
+          </svg>
+        </div>
+        <p class="vcap">The heat map marks the area that pushed the model toward its prediction.</p>
+      </div>
     </article>
   </div>
 </section>
 
 <section class="band" id="experience">
   <div class="wrap">
-    <h2>Experience</h2>
-    <div class="job">
+    <h2 class="rv">Experience</h2>
+    <div class="job rv">
       <div>
         <h3>Vin Smart Future</h3>
         <p class="when" style="margin-bottom:0">AI Intern · Hanoi<br>07/2026 – 10/2026</p>
@@ -243,14 +369,14 @@ footer{color:var(--mute);font-size:14px}
 
 <section class="band" id="me">
   <div class="wrap">
-    <h2>Beyond the CV</h2>
+    <h2 class="rv">Beyond the CV</h2>
     <div class="me-grid">
-      <section>
+      <section class="rv">
         <h3>Who I am</h3>
         <p>A Computer and Information Science student in Hanoi who likes turning AI research ideas into software that other people can actually use. I care about systems that explain themselves: agents that ask before acting, and vision models that point at what they saw.</p>
         <p>Outside of work I read, study algorithms for their own sake, and solve LeetCode problems. I like to understand why a method works before I use it, and I prefer small, careful steps over quick hacks.</p>
       </section>
-      <section>
+      <section class="rv">
         <h3>Strengths</h3>
         <ul>
           <li>Designing agent workflows with state, routing and human approval steps.</li>
@@ -259,7 +385,7 @@ footer{color:var(--mute);font-size:14px}
           <li>Making model behaviour explainable, and testing failure cases to improve reliability.</li>
         </ul>
       </section>
-      <section>
+      <section class="rv">
         <h3>What I can share with the team</h3>
         <ul>
           <li>Building an agent with LangGraph and LangChain, from intent routing to checkpoints.</li>
@@ -268,7 +394,7 @@ footer{color:var(--mute);font-size:14px}
           <li>Explaining CNN predictions with focal-region visualizations.</li>
         </ul>
       </section>
-      <section>
+      <section class="rv">
         <h3>What I want to develop</h3>
         <ul>
           <li>Evaluating agents systematically, with measurable quality metrics.</li>
@@ -277,25 +403,25 @@ footer{color:var(--mute);font-size:14px}
           <li>Writing and presenting technical work with more rigor.</li>
         </ul>
       </section>
-      <section>
+      <section class="rv fun">
         <h3>Fun fact</h3>
         <p>My projects trace a path from teaching models to see to teaching them to act. I started with a classifier that reads chest X-rays, moved on to showing why a model made its call, and now build agents that decide what to do and know when to stop and ask.</p>
       </section>
     </div>
-    <h3 style="margin:40px 0 10px">The next three years</h3>
-    <div class="path">
-      <div><b>Year 1</b>Work as an AI engineer on a product team: ship LangGraph and FastAPI agent features to real users and learn how to measure their quality.</div>
-      <div><b>Year 2</b>Own an end-to-end AI service, from evaluation and deployment to monitoring, and bring document AI and vision into the same products.</div>
-      <div><b>Year 3</b>Lead the technical design of agent and vision systems, set reliability standards for the team, and mentor newer engineers.</div>
+    <h3 class="rv" style="margin:48px 0 10px;font-size:24px">The next three years</h3>
+    <div class="path rv">
+      <div data-y="1"><b>Year 1</b>Work as an AI engineer on a product team: ship LangGraph and FastAPI agent features to real users and learn how to measure their quality.</div>
+      <div data-y="2"><b>Year 2</b>Own an end-to-end AI service, from evaluation and deployment to monitoring, and bring document AI and vision into the same products.</div>
+      <div data-y="3"><b>Year 3</b>Lead the technical design of agent and vision systems, set reliability standards for the team, and mentor newer engineers.</div>
     </div>
   </div>
 </section>
 
 <section class="band" id="about">
   <div class="wrap">
-    <h2>About</h2>
+    <h2 class="rv">About</h2>
     <div class="about">
-      <div class="edu">
+      <div class="edu rv">
         <p style="font-size:17px;margin-bottom:28px">I’m most interested in AI that has to work inside real products: agents that call APIs and need guardrails, and vision systems that people can check rather than just trust.</p>
         <h3>Education</h3>
         <p><b style="font-weight:600">VNU University of Science</b> (Đại học Khoa học Tự nhiên)</p>
@@ -306,26 +432,29 @@ footer{color:var(--mute);font-size:14px}
           <li>VNU-EPT B1 English proficiency</li>
         </ul>
       </div>
-      <div>
+      <div class="rv">
         <h3>Skills</h3>
-        <dl class="sk">
-          <div><dt>AI agents and backend</dt><dd>LangChain, LangGraph, FastAPI, REST APIs, SQLAlchemy</dd></div>
-          <div><dt>Computer vision and deep learning</dt><dd>CNN, ResNet, YOLO, PaddleOCR, PicoDet, PaddlePaddle</dd></div>
-          <div><dt>Languages</dt><dd>Python, JavaScript, SQL, PHP, HTML/CSS</dd></div>
-          <div><dt>Frontend and tools</dt><dd>Vue.js, Pinia, Git, Docker, Jupyter</dd></div>
-        </dl>
+        <div class="skl">AI agents and backend</div>
+        <div class="chips"><span>LangChain</span><span>LangGraph</span><span>FastAPI</span><span>REST APIs</span><span>SQLAlchemy</span></div>
+        <div class="skl">Computer vision and deep learning</div>
+        <div class="chips"><span>CNN</span><span>ResNet</span><span>YOLO</span><span>PaddleOCR</span><span>PicoDet</span><span>PaddlePaddle</span></div>
+        <div class="skl">Languages</div>
+        <div class="chips"><span>Python</span><span>JavaScript</span><span>SQL</span><span>PHP</span><span>HTML/CSS</span></div>
+        <div class="skl">Frontend and tools</div>
+        <div class="chips"><span>Vue.js</span><span>Pinia</span><span>Git</span><span>Docker</span><span>Jupyter</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="contact">
+<section class="band" id="contact" style="padding-bottom:clamp(80px,9vw,120px)">
+  <svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q150 10 300 36 T600 30 T900 38 T1200 26 V60 H0Z" style="fill:var(--mist)"/><path d="M0 50 Q200 30 400 48 T800 44 T1200 46 V60 H0Z" style="fill:var(--bg)"/></svg>
   <div class="wrap">
-    <div>
-      <h2 style="margin-bottom:14px">Contact</h2>
+    <div class="rv">
+      <h2 style="margin-bottom:14px">Let’s build something.</h2>
       <p>Hiring for AI engineering, or want to talk about agents or document AI? Email is the best way to reach me.</p>
     </div>
-    <div class="mail">
+    <div class="mail rv">
       <a href="mailto:phamhoanganh_t67@hus.edu.vn" id="addr">phamhoanganh_t67@hus.edu.vn</a>
       <button type="button" id="copy">Copy email</button>
     </div>
@@ -335,22 +464,182 @@ footer{color:var(--mute);font-size:14px}
 <footer class="band" style="padding-block:24px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
     <span>© 2026 Phạm Hoàng Anh</span>
-    <span>Hanoi, Vietnam</span>
+    <span>Season’s greetings from Hanoi</span>
   </div>
 </footer>
 
 <script>
 {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const apps = document.getElementById('apps');
+  let a = '';
+  for (let i = 0; i < 12; i++) {
+    const x = 236 + (i % 3) * 26, y = 28 + Math.floor(i / 3) * 34;
+    a += '<rect x="' + (x - 10) + '" y="' + (y - 10) + '" width="20" height="20" rx="4" fill="' + (i === 0 ? '#00a862' : '#26332d') + '" stroke="#3d5248"/>';
+  }
+  apps.innerHTML = a + '<text x="262" y="186" text-anchor="middle" style="font-size:10px;fill:#9db3a7">12 mini-apps</text>';
+  const grid = document.getElementById('grid');
+  let g = '';
+  const cols = 10, rows = 5, cw = 27.2, ch = 27;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const dx = c - 6.2, dy = r - 2;
+    const v = Math.exp(-(dx * dx + dy * dy) / 3.2);
+    const col = v > .6 ? '#f4b400' : v > .3 ? '#d98a1c' : v > .12 ? '#2f6b4f' : '#1d2b25';
+    g += '<rect x="' + (24 + c * cw) + '" y="' + (40 + r * ch) + '" width="' + (cw - 3) + '" height="' + (ch - 3) + '" rx="3" fill="' + col + '"' + (v > .3 ? ' class="heat" style="animation-delay:' + (c * .1) + 's"' : '') + '/>';
+  }
+  grid.innerHTML = g;
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+  } else items.forEach(el => el.classList.add('in'));
+  const nums = document.querySelectorAll('[data-to]');
+  if ('IntersectionObserver' in window && !reduce) {
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, to = +el.dataset.to, from = to > 1000 ? to - 25 : 0, t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); co.unobserve(el);
+    }), { threshold: .6 });
+    nums.forEach(n => co.observe(n));
+  }
+  const prog = document.getElementById('prog'), head = document.querySelector('header.top');
+  const links = [...document.querySelectorAll('nav .links a')];
+  const secs = links.map(l => document.querySelector(l.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    head.classList.toggle('sc', scrollY > 10);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach((l, i) => l.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const words = ['AI agents', 'computer vision models', 'document AI pipelines'];
+  const tEl = document.getElementById('type');
+  if (!reduce) {
+    let wi = 0, ci = words[0].length, del = true;
+    const tick = () => {
+      const w = words[wi];
+      ci += del ? -1 : 1;
+      tEl.textContent = w.slice(0, ci);
+      let wait = del ? 45 : 85;
+      if (!del && ci === w.length) { del = true; wait = 1800; }
+      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; wait = 300; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
+  }
+  const panel = document.getElementById('panel');
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    panel.addEventListener('mousemove', e => {
+      const r = panel.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      panel.style.transform = 'perspective(900px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg)';
+    });
+    panel.addEventListener('mouseleave', () => { panel.style.transform = ''; });
+  }
+  const cv = document.getElementById('snow'), ctx = cv.getContext('2d'), btn = document.getElementById('snowbtn');
+  let W, H, flakes = [], on = !reduce, raf = 0;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const make = () => { const n = Math.round(Math.min(90, W / 14)); flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .9, w: Math.random() * 6.28 })); };
+  const frame = () => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = matchMedia('(prefers-color-scheme: dark)').matches ? 'rgba(255,255,255,.8)' : 'rgba(150,190,175,.75)';
+    for (const f of flakes) {
+      f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .4;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { cancelAnimationFrame(raf); if (on && !document.hidden) frame(); else ctx.clearRect(0, 0, W, H); };
+  size(); make(); start();
+  addEventListener('resize', () => { size(); make(); });
+  document.addEventListener('visibilitychange', start);
+  btn.textContent = on ? 'Snow: on' : 'Snow: off'; btn.setAttribute('aria-pressed', on);
+  btn.addEventListener('click', () => { on = !on; btn.textContent = on ? 'Snow: on' : 'Snow: off'; btn.setAttribute('aria-pressed', on); start(); });
   const b = document.getElementById('copy');
   b.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(document.getElementById('addr').textContent);
-      b.textContent = 'Copied';
-    } catch (e) {
-      b.textContent = 'Select the address to copy';
-    }
+    try { await navigator.clipboard.writeText(document.getElementById('addr').textContent); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select the address to copy'; }
     setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
   });
+}
+</script>
+<style>
+.js .rv.l{transform:translateX(-80px)}
+.js .rv.r{transform:translateX(80px) rotate(2deg)}
+.js .rv.z{transform:scale(.85)}
+.js .rv.f{transform:perspective(800px) rotateX(35deg) translateY(40px);transform-origin:50% 100%}
+.js .rv.in{transform:none}
+.js h2.rv{clip-path:inset(0 100% 0 0);transform:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .4s}
+.js h2.rv.in{clip-path:inset(0 0 0 0)}
+@media(min-width:781px) and (min-height:760px){#work .proj{position:sticky;top:calc(84px + var(--i)*16px);transform-origin:50% 0}}
+#work .proj.rv{transition:opacity .7s ease}
+.hero>div:first-child,#panel{will-change:transform}
+.path{--p:0}
+.path::before{transform:scaleX(var(--p));transform-origin:0 50%}
+.path div{transition:transform .5s,box-shadow .5s}
+.path div.lit{transform:translateY(-6px);box-shadow:0 12px 26px -16px rgba(0,120,60,.55);border-color:var(--green)}
+.job ul{border-left-color:transparent;background:linear-gradient(var(--green),var(--green)) 0 0/2px calc(var(--jp,0)*100%) no-repeat}
+#contact h2{transition:letter-spacing 1s}
+#contact.in-view h2{letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){#work .proj{position:relative;top:auto}.js h2.rv{clip-path:none}}
+</style>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll('.stats.rv, .about .rv:last-child, .job.rv').forEach(e => e.classList.add('r'));
+    document.querySelectorAll('.edu.rv, #contact .rv:first-child, .hero > .rv:first-child').forEach(e => e.classList.add('l'));
+    document.querySelectorAll('.me-grid .rv').forEach((e, i) => { e.classList.add('f'); e.style.transitionDelay = i * 90 + 'ms'; });
+    document.querySelectorAll('.path.rv, #panel').forEach(e => e.classList.add('z'));
+    const cards = [...document.querySelectorAll('#work .proj')];
+    cards.forEach((c, i) => c.style.setProperty('--i', i));
+    const heroL = document.querySelector('.hero > div:first-child'), panel = document.getElementById('panel');
+    const path = document.querySelector('.path'), pathItems = [...path.children];
+    const jobUl = document.querySelector('.job ul'), contact = document.getElementById('contact');
+    const wide = () => innerWidth > 780;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = scrollY, vh = innerHeight;
+      if (y < vh * 1.2) {
+        heroL.style.translate = '0 ' + (y * .25) + 'px';
+        heroL.style.opacity = Math.max(0, 1 - y / (vh * .8));
+        if (!panel.matches(':hover')) panel.style.translate = '0 ' + (y * -.12) + 'px';
+      }
+      if (wide()) cards.forEach((c, i) => {
+        const nxt = cards[i + 1];
+        if (!nxt) { c.style.transform = ''; return; }
+        const d = c.getBoundingClientRect().top - nxt.getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, 1 + d / c.offsetHeight));
+        c.style.transform = 'scale(' + (1 - p * .06) + ')';
+        c.style.filter = 'brightness(' + (1 - p * .12) + ')';
+      }); else cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; });
+      const pr = path.getBoundingClientRect();
+      const pp = Math.min(1, Math.max(0, (vh * .85 - pr.top) / (vh * .5)));
+      path.style.setProperty('--p', pp.toFixed(3));
+      pathItems.forEach((d, i) => d.classList.toggle('lit', pp > (i + .5) / 3));
+      const jr = jobUl.getBoundingClientRect();
+      jobUl.style.setProperty('--jp', Math.min(1, Math.max(0, (vh * .8 - jr.top) / jr.height)).toFixed(3));
+      contact.classList.toggle('in-view', contact.getBoundingClientRect().top < vh * .7);
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+    document.querySelectorAll('.proj, .me-grid section').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect();
+        c.style.backgroundImage = 'radial-gradient(420px circle at ' + (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px, rgba(0,168,98,.14), transparent 60%)';
+      });
+      c.addEventListener('mouseleave', () => { c.style.backgroundImage = ''; });
+    });
+  }
 }
 </script>
 </body>
