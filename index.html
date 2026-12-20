@@ -153,7 +153,7 @@ nav .links{margin-left:auto}
 .mail a{font-size:clamp(17px,2vw,20px);overflow-wrap:anywhere}
 .mail button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #52705f;background:transparent;color:#fff;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
 .mail button:hover{background:var(--lime);border-color:var(--lime);color:var(--deep)}
-.hills{position:absolute;left:0;right:0;bottom:0;height:60px;pointer-events:none}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px;pointer-events:none}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:720px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -693,14 +693,19 @@ footer{color:var(--mute);font-size:14px}
         heroL.style.opacity = Math.max(0, 1 - y / (vh * .8));
         if (!panel.matches(':hover')) panel.style.translate = '0 ' + (y * -.12) + 'px';
       }
+      const clearCard = c => { c.style.transform = ''; c.style.opacity = ''; c.style.transition = ''; c.style.pointerEvents = ''; };
       if (wide()) cards.forEach((c, i) => {
         const nxt = cards[i + 1];
-        if (!nxt) { c.style.transform = ''; return; }
+        if (!nxt) { clearCard(c); return; }
         const d = c.getBoundingClientRect().top - nxt.getBoundingClientRect().top;
         const p = Math.min(1, Math.max(0, 1 + d / c.offsetHeight));
-        c.style.transform = 'scale(' + (1 - p * .06) + ')';
-        c.style.filter = 'brightness(' + (1 - p * .12) + ')';
-      }); else cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; });
+        if (p <= 0) { clearCard(c); return; }
+        const f = Math.min(1, p * 1.3);
+        c.style.transition = 'none';
+        c.style.transform = 'scale(' + (1 - p * .06) + ') translateY(' + (-p * 24) + 'px)';
+        c.style.opacity = (1 - f).toFixed(3);
+        c.style.pointerEvents = f > .9 ? 'none' : '';
+      }); else cards.forEach(clearCard);
       if (path) {
         const pr = path.getBoundingClientRect();
         const pp = Math.min(1, Math.max(0, (vh * .85 - pr.top) / (vh * .5)));
